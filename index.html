@@ -1,82 +1,138 @@
 
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ДОЕБАТОР</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;
-min-height:100vh;
-background:#101114;
-color:#eee;
-font-family:Arial,sans-serif;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:20px;
+margin:0;padding:20px;min-height:100vh;
+background:#101114;color:#eee;
+font-family:Arial,sans-serif;text-align:center;
 }
-.app{width:100%;max-width:430px}
-h1{font-size:38px;letter-spacing:3px;margin-bottom:8px}
-.sub{color:#999;margin-bottom:35px}
-.radar{
-width:230px;height:230px;border:2px solid #45e68b;
-border-radius:50%;margin:0 auto 30px;
-position:relative;
-overflow:hidden;
-background:repeating-radial-gradient(circle,transparent 0 35px,#244b36 36px 37px);
+.app{max-width:450px;margin:auto}
+h1{font-size:38px;letter-spacing:3px;margin:12px 0}
+.sub{color:#999;margin-bottom:25px}
+.camera{
+width:100%;height:280px;background:#080909;
+border:2px solid #45e68b;border-radius:15px;
+overflow:hidden;position:relative;
+display:flex;align-items:center;justify-content:center;
 }
-.radar:before,.radar:after{
-content:"";position:absolute;background:#244b36;
-}
-.radar:before{width:100%;height:1px;top:50%;left:0}
-.radar:after{height:100%;width:1px;left:50%;top:0}
-.sweep{
-position:absolute;width:50%;height:50%;
-left:50%;top:0;transform-origin:bottom left;
-background:linear-gradient(45deg,transparent,rgba(69,230,139,.35));
-animation:spin 3s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.status{color:#45e68b;margin-bottom:25px;font-size:17px}
+video{width:100%;height:100%;object-fit:cover}
+.placeholder{color:#45e68b;font-size:14px}
+.status{color:#45e68b;margin:20px 0}
 button{
-width:100%;padding:20px;border:0;border-radius:12px;
-background:#e33c3c;color:white;font-size:21px;
-font-weight:bold;cursor:pointer;
+width:100%;padding:17px;margin:7px 0;
+border:0;border-radius:12px;
+font-size:17px;font-weight:bold;cursor:pointer;
 }
-button:active{transform:scale(.97)}
-#result{min-height:55px;margin-top:25px;font-size:18px}
-.small{color:#777;font-size:12px;margin-top:35px}
+.start{background:#45e68b;color:#101114}
+.stop{background:#34363c;color:white}
+.attack{background:#d93636;color:white}
+button:disabled{opacity:.35}
+#result{
+min-height:55px;margin-top:18px;padding:15px;
+background:#202126;border-radius:12px;
+}
+.small{color:#777;font-size:11px;margin-top:25px}
 </style>
 </head>
 <body>
 <div class="app">
 <h1>ДОЕБАТОР</h1>
-<div class="sub">Система поиска поводов</div>
-<div class="radar"><div class="sweep"></div></div>
-<div class="status" id="status">СИСТЕМА ОЖИДАЕТ</div>
-<button onclick="doeb()">ДОЕБАТЬСЯ</button>
-<div id="result">Цели пока не обнаружены...</div>
-<div class="small">ВЕРСИЯ 0.1 · ПРОТОТИП</div>
+<div class="sub">СИСТЕМА ПОИСКА ПОВОДОВ</div>
+
+<div class="camera">
+<video id="video" autoplay playsinline muted hidden></video>
+<div class="placeholder" id="placeholder">
+КАМЕРА ОЖИДАЕТ ЗАПУСКА
 </div>
+</div>
+
+<div class="status" id="status">● СИСТЕМА ОЖИДАЕТ</div>
+
+<button class="start" id="start" onclick="startCamera()">
+ВКЛЮЧИТЬ КАМЕРУ
+</button>
+
+<button class="stop" id="stop" onclick="stopCamera()" disabled>
+ОСТАНОВИТЬ КАМЕРУ
+</button>
+
+<button class="attack" onclick="doeb()">
+ДОЕБАТЬСЯ
+</button>
+
+<div id="result">Цели пока не обнаружены...</div>
+<div class="small">ВЕРСИЯ 0.2 · КАМЕРА</div>
+</div>
+
 <script>
+const video=document.getElementById("video");
+const statusText=document.getElementById("status");
+const result=document.getElementById("result");
+const startButton=document.getElementById("start");
+const stopButton=document.getElementById("stop");
+const placeholder=document.getElementById("placeholder");
+
+let cameraStream=null;
+
+async function startCamera(){
+try{
+statusText.textContent="● ЗАПРАШИВАЕМ ДОСТУП К КАМЕРЕ";
+
+cameraStream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:{ideal:"environment"}},
+audio:false
+});
+
+video.srcObject=cameraStream;
+video.hidden=false;
+placeholder.hidden=true;
+
+await video.play();
+
+statusText.textContent="● КАМЕРА АКТИВНА";
+startButton.disabled=true;
+stopButton.disabled=false;
+result.textContent="Изображение получено. Система готова к сканированию.";
+}catch(error){
+statusText.textContent="● ОШИБКА ДОСТУПА";
+result.textContent="Не удалось включить камеру. Проверь разрешения браузера.";
+console.error(error);
+}
+}
+
+function stopCamera(){
+if(cameraStream){
+cameraStream.getTracks().forEach(track=>track.stop());
+cameraStream=null;
+}
+video.srcObject=null;
+video.hidden=true;
+placeholder.hidden=false;
+startButton.disabled=false;
+stopButton.disabled=true;
+statusText.textContent="● СИСТЕМА ОЖИДАЕТ";
+result.textContent="Камера остановлена.";
+}
+
 const phrases=[
 "ВНИМАНИЕ! ДОЁБ ЗАФИКСИРОВАН!",
-"ОБЪЕКТ ВЫЗЫВАЕТ ПОДОЗРЕНИЯ.",
 "ПОВОД НАЙДЕН. ПРИЧИНА НЕ ВАЖНА.",
-"СИСТЕМА РЕКОМЕНДУЕТ УСПОКОИТЬСЯ.",
+"СИСТЕМА ТРЕБУЕТ ВНИМАНИЯ!",
 "ОШИБКА! ДОЁБ НЕ СОСТОЯЛСЯ.",
-"ЦЕЛЬ ПОКАЖИТЕ... ШУЧУ. НЕ НАДО."
+"ОБЪЕКТ ВЫЗЫВАЕТ ПОДОЗРЕНИЯ.",
+"СИСТЕМА РЕКОМЕНДУЕТ УСПОКОИТЬСЯ."
 ];
+
 function doeb(){
 const phrase=phrases[Math.floor(Math.random()*phrases.length)];
-document.getElementById("status").textContent="АКТИВНОСТЬ ОБНАРУЖЕНА";
-document.getElementById("result").textContent=phrase;
-if("vibrate" in navigator)navigator.vibrate(150);
+result.textContent=phrase;
+if(navigator.vibrate)navigator.vibrate(150);
 }
 </script>
 </body>
