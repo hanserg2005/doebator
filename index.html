@@ -3,118 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090812">
-<title>ДОЕБАТОР 2.0 — HYBRID CHAOS</title>
+<meta name="theme-color" content="#070914">
+<title>ДОЕБАТОР 2.5 — FUTURE SYSTEM</title>
 <style>
-:root{--bg:#090812;--panel:#151326;--panel2:#1d1932;--line:#393052;--green:#b7ff35;--pink:#ff3ec9;--cyan:#39f5e5;--orange:#ff9b35;--red:#ff3868;--text:#f6f2ff;--muted:#aaa3c2;--shadow:0 0 22px #ff3ec933,0 0 36px #39f5e51a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#28153d 0,transparent 38%),radial-gradient(ellipse at 100% 35%,#102d35 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:86px}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
-header{position:sticky;top:0;z-index:5;padding:14px 16px 10px;background:#090812eF;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff16}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:1000;font-size:22px;letter-spacing:1.5px;color:var(--green);text-shadow:0 0 12px #b7ff3580}.sub{font-size:9px;letter-spacing:1.7px;color:var(--muted)}.status{font-size:10px;font-weight:900;color:var(--cyan);border:1px solid #39f5e566;padding:7px 9px;border-radius:20px;box-shadow:0 0 12px #39f5e522}
-main{max-width:680px;margin:auto;padding:14px}.page{display:none;animation:enter .22s ease}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.panel{background:linear-gradient(145deg,#1b1830eF,#11101feF);border:1px solid var(--line);border-radius:19px;padding:14px;margin:12px 0;box-shadow:var(--shadow);position:relative;overflow:hidden}.panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff08 50%,transparent 65%);transform:translateX(-100%);animation:sheen 7s infinite}@keyframes sheen{50%,100%{transform:translateX(100%)}}
-.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:900;color:var(--cyan);margin-bottom:8px}.section-title{font-size:20px;font-weight:950;letter-spacing:.6px;margin:4px 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:11px}.pill{font-size:10px;font-weight:900;border-radius:30px;padding:6px 9px;background:#b7ff3514;color:var(--green);border:1px solid #b7ff3555}
-.camera-wrap{position:relative;aspect-ratio:4/3;background:#070a12;border:1px solid #39f5e566;border-radius:16px;overflow:hidden;display:grid;place-items:center}
-video{width:100%;height:100%;object-fit:cover;display:none;transform:scaleX(-1)}canvas#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scaleX(-1)}
-.cam-placeholder{text-align:center;padding:20px;color:var(--muted)}.cam-placeholder .big{font-size:42px;color:var(--cyan);text-shadow:0 0 20px #39f5e5}
-.scanline{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--green),transparent);box-shadow:0 0 14px var(--green);animation:scan 3.2s linear infinite;opacity:.8;pointer-events:none}@keyframes scan{to{top:100%}}
-.cam-controls{display:flex;gap:8px;margin-top:10px}.btn{border:1px solid #ffffff2a;color:var(--text);background:linear-gradient(135deg,#302747,#171426);border-radius:13px;padding:12px 14px;font-weight:850;font-size:12px;cursor:pointer;box-shadow:0 4px 0 #070610;transition:.12s;flex:1}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #070610}.btn.primary{background:linear-gradient(135deg,#c8ff39,#61db57);color:#10120b;border:1px solid #eaff9b;box-shadow:0 0 20px #b7ff3544,0 4px 0 #417b28}.btn.pink{background:linear-gradient(135deg,#ff4dcf,#a72dff);border-color:#ff9be8;box-shadow:0 0 18px #ff3ec944,0 4px 0 #5c1a72}.btn.danger{background:linear-gradient(135deg,#ff526f,#d51c4d);border-color:#ff9baa;box-shadow:0 0 18px #ff386844,0 4px 0 #78172f}
-.action{width:100%;margin-top:12px;padding:19px 12px;font-size:20px;letter-spacing:1.5px;border-radius:16px;position:relative;overflow:hidden}.action:before{content:"";position:absolute;inset:-50%;background:linear-gradient(100deg,transparent 40%,#fff7 50%,transparent 60%);transform:translateX(-100%)}.action:active:before{animation:flash .45s}@keyframes flash{to{transform:translateX(100%)}}
-.result{border:1px solid #ff3ec977;background:linear-gradient(135deg,#321331,#19172b);border-radius:15px;padding:13px;margin-top:12px;min-height:83px}.result strong{display:block;color:var(--pink);font-size:18px;margin:3px 0}.result p{margin:3px 0 0;font-size:12px;color:#d9d2ec}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:#121b25;border:1px solid #39f5e544;border-radius:14px;padding:11px}.stat:nth-child(2){border-color:#ff3ec955}.stat:nth-child(3){border-color:#b7ff3555}.stat label{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}.stat b{font-size:24px;display:block;margin-top:3px}.stat:nth-child(1) b{color:var(--cyan)}.stat:nth-child(2) b{color:var(--pink)}.stat:nth-child(3) b{color:var(--green)}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0d0b18f2;border-top:1px solid #ffffff20;backdrop-filter:blur(18px)}nav button{background:none;border:0;color:var(--muted);padding:7px 2px;font-size:10px;font-weight:800}nav button span{display:block;font-size:21px;margin-bottom:3px}nav button.active{color:var(--green);text-shadow:0 0 12px #b7ff3580}
-.entry{padding:11px 0;border-bottom:1px solid #ffffff14}.entry:last-child{border:0}.entry b{font-size:12px}.entry small{display:block;color:var(--muted);margin-top:3px}.count{color:var(--green);font-weight:900}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{background:#17152a;border:1px solid #45365e;border-radius:15px;padding:13px;text-align:left;color:var(--text);min-height:92px}.tile .emoji{font-size:23px}.tile b{display:block;margin:5px 0}.tile small{color:var(--muted)}
-textarea,input,select{width:100%;background:#0d0c18;border:1px solid #4a3a63;border-radius:11px;color:var(--text);padding:11px;font:inherit}label{font-size:12px;color:var(--muted);display:block;margin:12px 0 5px}
-.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#201a32;border:1px solid var(--cyan);border-radius:30px;padding:10px 15px;font-size:12px;z-index:20;box-shadow:0 0 20px #39f5e533;display:none;max-width:90%;text-align:center}
-.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:13px}.bar{height:8px;border-radius:10px;background:#ffffff16;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink),var(--green));transition:width .3s}
-@media(min-width:600px){main{padding:22px}.panel{padding:18px}.brand{font-size:25px}}
+:root{
+ --bg:#070914;--panel:rgba(17,22,43,.78);--panel2:rgba(25,27,54,.88);
+ --cyan:#35f4e4;--pink:#ff42c8;--violet:#9b72ff;--lime:#c8ff4d;--orange:#ffad55;
+ --red:#ff547c;--text:#f4f5ff;--muted:#9ba5c4;--line:rgba(127,151,255,.22);
+ --glow:0 0 22px rgba(53,244,228,.12),0 0 38px rgba(255,66,200,.10)
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100svh;padding-bottom:calc(112px + env(safe-area-inset-bottom));overflow-x:hidden;
+ background:radial-gradient(ellipse at 12% 0%,rgba(116,45,190,.25),transparent 38%),
+ radial-gradient(ellipse at 95% 35%,rgba(0,200,210,.16),transparent 36%),
+ radial-gradient(ellipse at 50% 100%,rgba(255,44,174,.09),transparent 45%),#070914}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(120,160,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.18) 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(#000,transparent 88%)}
+button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:10;padding:calc(10px + env(safe-area-inset-top)) 15px 10px;background:rgba(7,9,20,.82);backdrop-filter:blur(20px);border-bottom:1px solid rgba(115,142,255,.18)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:auto}
+.brand{font-size:clamp(20px,5vw,25px);font-weight:1000;letter-spacing:1.6px;line-height:1;color:#eafcff;text-shadow:0 0 14px rgba(53,244,228,.45)}
+.brand em{font-style:normal;color:var(--pink);text-shadow:0 0 16px rgba(255,66,200,.7)}
+.sub{font-size:8px;letter-spacing:1.65px;color:#8f9ab9;margin-top:6px}
+.status{white-space:nowrap;border:1px solid rgba(53,244,228,.42);border-radius:20px;padding:7px 10px;color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:.8px;background:rgba(53,244,228,.07);box-shadow:0 0 16px rgba(53,244,228,.1)}
+main{width:min(100%,760px);margin:auto;padding:10px 12px 18px}
+.page{display:none;animation:appear .24s ease}.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 2px 10px}
+.eyebrow{font-size:9px;font-weight:900;letter-spacing:1.7px;color:var(--cyan)}
+.section-title{font-size:19px;font-weight:950;letter-spacing:.5px;margin:4px 0}
+.pill{font-size:9px;font-weight:900;letter-spacing:.6px;padding:7px 10px;border-radius:20px;border:1px solid rgba(53,244,228,.35);color:var(--cyan);background:rgba(53,244,228,.07);white-space:nowrap}
+.panel{position:relative;background:linear-gradient(145deg,rgba(24,28,57,.88),rgba(12,17,35,.92));border:1px solid var(--line);border-radius:22px;padding:13px;margin:10px 0;box-shadow:var(--glow);overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.045) 48%,transparent 72%);transform:translateX(-100%);animation:sheen 9s infinite}
+@keyframes sheen{55%,100%{transform:translateX(100%)}}
+.camera-panel{padding:10px}
+.cam-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 3px 8px}
+.cam-wrap{height:clamp(300px,47svh,560px);min-height:300px;position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(53,244,228,.58);background:radial-gradient(ellipse at center,rgba(24,75,92,.35),rgba(4,8,18,.98));box-shadow:inset 0 0 35px rgba(53,244,228,.11),0 0 22px rgba(53,244,228,.12)}
+video{width:100%;height:100%;object-fit:cover;display:none;transform:scaleX(-1)}
+canvas#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scaleX(-1)}
+.cam-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;color:var(--muted);background:radial-gradient(ellipse at center,rgba(32,75,98,.24),transparent 62%)}
+.cam-symbol{font-size:58px;color:var(--cyan);filter:drop-shadow(0 0 18px rgba(53,244,228,.7));line-height:1;margin-bottom:12px}
+.cam-placeholder b{color:#e8fbff;font-size:13px;letter-spacing:1.4px}
+.cam-placeholder p{font-size:11px;max-width:240px;line-height:1.5}
+.scanline{position:absolute;left:0;right:0;height:2px;top:-2px;background:linear-gradient(90deg,transparent,var(--cyan),#fff,var(--pink),transparent);box-shadow:0 0 16px var(--cyan);animation:scan 3.8s linear infinite;opacity:.75;pointer-events:none}
+@keyframes scan{to{top:100%}}
+.corner{position:absolute;width:24px;height:24px;border-color:var(--pink);border-style:solid;filter:drop-shadow(0 0 5px var(--pink));pointer-events:none}
+.c1{top:9px;left:9px;border-width:2px 0 0 2px}.c2{top:9px;right:9px;border-width:2px 2px 0 0}.c3{bottom:9px;left:9px;border-width:0 0 2px 2px}.c4{bottom:9px;right:9px;border-width:0 2px 2px 0}
+.camera-controls{display:flex;gap:9px;margin-top:10px}
+.btn{border:1px solid rgba(149,164,255,.35);color:var(--text);background:linear-gradient(145deg,rgba(47,54,94,.95),rgba(20,25,50,.98));border-radius:14px;padding:13px 12px;font-size:11px;font-weight:900;letter-spacing:.45px;cursor:pointer;box-shadow:0 5px 0 rgba(4,6,16,.85),inset 0 1px rgba(255,255,255,.12);transition:transform .12s,filter .12s;flex:1}
+.btn:active{transform:translateY(3px);filter:brightness(1.2);box-shadow:0 2px 0 rgba(4,6,16,.85)}
+.btn.primary{color:#06151a;background:linear-gradient(115deg,#69fff0,#4ad7ff 45%,#b4a0ff);border-color:#b8fff9;box-shadow:0 0 22px rgba(53,244,228,.3),0 5px 0 #174b58}
+.btn.stop{background:linear-gradient(115deg,#ff668f,#bd3d9d);border-color:#ffb1d4}
+.action{width:100%;margin-top:11px;padding:20px 14px;font-size:clamp(19px,5vw,23px);letter-spacing:1.8px;border-radius:18px;position:relative;isolation:isolate;color:#fff;background:linear-gradient(110deg,#ff3fbf,#974dff 52%,#28c9e8);border:1px solid rgba(255,255,255,.55);box-shadow:0 0 12px rgba(255,63,191,.45),0 0 34px rgba(151,77,255,.25),0 6px 0 #401e65}
+.action:before{content:"";position:absolute;inset:2px;border-radius:15px;border:1px solid rgba(255,255,255,.3);pointer-events:none}
+.action:active{transform:translateY(4px);box-shadow:0 0 24px rgba(255,63,191,.5),0 2px 0 #401e65}
+.result{margin-top:11px;padding:12px 13px;border-radius:16px;border:1px solid rgba(255,66,200,.42);background:linear-gradient(115deg,rgba(75,24,80,.65),rgba(24,29,60,.85));min-height:77px}
+.result strong{display:block;color:#ff8cde;font-size:16px;margin:4px 0}.result p{margin:0;color:#d4d8f1;font-size:11px;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.stat{border-radius:14px;padding:10px 8px;background:linear-gradient(145deg,rgba(29,55,72,.72),rgba(18,23,45,.85));border:1px solid rgba(53,244,228,.25);min-width:0}
+.stat:nth-child(2){border-color:rgba(255,66,200,.28);background:linear-gradient(145deg,rgba(72,31,76,.6),rgba(18,23,45,.85))}
+.stat:nth-child(3){border-color:rgba(200,255,77,.28)}
+.stat label{font-size:8px;letter-spacing:.7px;color:var(--muted);display:block;line-height:1.25;min-height:20px}
+.stat b{font-size:23px;display:block;margin-top:4px;color:var(--cyan)}
+.stat:nth-child(2) b{color:var(--pink)}.stat:nth-child(3) b{color:var(--lime)}
+.systemline{display:flex;justify-content:space-between;gap:8px;margin:10px 3px 0;font-size:9px;color:#8d98b8;letter-spacing:.4px}
+.systemline b{color:var(--lime)}
+nav{position:fixed;z-index:30;bottom:0;left:0;right:0;min-height:calc(16svh + env(safe-area-inset-bottom));height:calc(16svh + env(safe-area-inset-bottom));max-height:142px;min-height:104px;display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;gap:6px;padding:9px 9px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(15,18,38,.88),rgba(7,9,20,.98));backdrop-filter:blur(22px);border-top:1px solid rgba(112,139,255,.32);box-shadow:0 -10px 32px rgba(0,0,0,.35),0 -2px 18px rgba(53,244,228,.07)}
+nav button{min-width:0;border:1px solid transparent;border-radius:17px;background:transparent;color:#8994b4;font-size:10px;font-weight:900;letter-spacing:.35px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:7px 2px;cursor:pointer}
+nav button .ico{font-size:clamp(25px,7vw,32px);line-height:1;filter:drop-shadow(0 0 4px currentColor)}
+nav button.active{color:var(--cyan);border-color:rgba(53,244,228,.32);background:linear-gradient(145deg,rgba(53,244,228,.13),rgba(151,77,255,.13));box-shadow:inset 0 0 18px rgba(53,244,228,.07),0 0 17px rgba(53,244,228,.1)}
+nav button[data-page="log"].active{color:#b59aff;border-color:rgba(181,154,255,.35)}
+nav button[data-page="tools"].active{color:#ff83d8;border-color:rgba(255,66,200,.35)}
+nav button[data-page="system"].active{color:#ffd18b;border-color:rgba(255,173,85,.35)}
+.entry{padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.09)}.entry:last-child{border:0}.entry b{font-size:12px}.entry small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
+.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:12px}
+.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{border:1px solid rgba(149,164,255,.28);border-radius:17px;padding:14px;text-align:left;color:var(--text);background:linear-gradient(145deg,rgba(43,42,82,.85),rgba(15,21,43,.92));min-height:88px}
+.tile b{display:block;font-size:12px;margin:5px 0}.tile small{font-size:10px;color:var(--muted);line-height:1.35}.tile .emoji{font-size:23px}
+label{display:block;font-size:11px;color:var(--muted);margin:12px 0 6px}
+select,input[type=range]{width:100%;accent-color:var(--cyan)}
+select{background:#11172d;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.switch-row input{width:22px;height:22px;accent-color:var(--cyan)}
+.small{font-size:10px;color:var(--muted);line-height:1.5}
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(17svh + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(18,24,48,.96);border:1px solid var(--cyan);border-radius:24px;padding:10px 15px;font-size:11px;box-shadow:0 0 22px rgba(53,244,228,.2);display:none;max-width:90%;text-align:center}
+@media(min-width:650px){main{padding:16px 18px 22px}.cam-wrap{height:clamp(420px,55svh,620px)}}
+@media(max-height:700px){.cam-wrap{height:40svh;min-height:260px}nav{height:112px;min-height:112px}body{padding-bottom:125px}}
 </style>
 </head>
 <body>
-<header><div class="top"><div><div class="brand">ДОЕБАТОР <span style="color:var(--pink)">2.0</span></div><div class="sub">TACTICAL NONSENSE SYSTEM // HYBRID CHAOS</div></div><div class="status" id="systemStatus">● SYSTEM ONLINE</div></div></header>
+<header><div class="top"><div><div class="brand">ДОЕБАТОР <em>2.5</em></div><div class="sub">FUTURE SYSTEM // VISUAL SCANNER</div></div><div class="status" id="systemStatus">● SYSTEM ONLINE</div></div></header>
 <main>
 <section class="page active" id="page-scan">
- <div class="row"><div><div class="eyebrow">01 / ОСНОВНОЙ МОДУЛЬ</div><div class="section-title">ЦЕНТР ОПЕРАЦИЙ</div></div><span class="pill" id="cameraState">КАМЕРА OFFLINE</span></div>
- <div class="panel">
-  <div class="row"><div class="eyebrow">ВИЗУАЛЬНЫЙ СКАНЕР</div><span class="tiny muted" id="detectorState">МОДУЛЬ ОЖИДАЕТ</span></div>
-  <div class="camera-wrap"><video id="video" playsinline muted></video><canvas id="overlay"></canvas><div class="cam-placeholder" id="camPlaceholder"><div class="big">◉</div><b>СЕКТОР НЕ АКТИВЕН</b><p class="tiny">Запусти камеру для поиска людей в кадре</p></div><div class="scanline"></div></div>
-  <div class="cam-controls"><button class="btn" id="startCamera">▶ ЗАПУСТИТЬ КАМЕРУ</button><button class="btn" id="stopCamera">■ СТОП</button></div>
-  <div class="row tiny" style="margin-top:10px"><span class="muted">ОБНАРУЖЕНО В КАДРЕ</span><b style="color:var(--cyan)" id="peopleNow">0</b></div>
-  <div class="bar"><i id="scanBar"></i></div>
-  <button class="btn danger action" id="doButton">⚡ ДОЕБАТЬСЯ ⚡</button>
-  <div class="result" aria-live="polite"><div class="eyebrow">ПОСЛЕДНЯЯ ОПЕРАЦИЯ</div><strong id="resultTitle">СИСТЕМА ЖДЁТ КОМАНДУ</strong><p id="resultText">Оператор, не трогайте подозрительно большие красные кнопки. Хотя ладно, трогайте.</p></div>
-  <div class="stats"><div class="stat"><label>ОБНАРУЖЕНО СЕГОДНЯ</label><b id="detectedToday">0</b></div><div class="stat"><label>ОПЕРАЦИИ СЕГОДНЯ</label><b id="opsToday">0</b></div><div class="stat"><label>ВСЕГО ОПЕРАЦИЙ</label><b id="opsAll">0</b></div></div>
+ <div class="heading"><div><div class="eyebrow">01 / MAIN MODULE</div><div class="section-title">ЦЕНТР СКАНИРОВАНИЯ</div></div><span class="pill" id="cameraState">КАМЕРА OFFLINE</span></div>
+ <div class="panel camera-panel">
+  <div class="cam-meta"><span class="eyebrow">VISUAL SCANNER</span><span class="small" id="detectorState">МОДУЛЬ ОЖИДАЕТ</span></div>
+  <div class="cam-wrap">
+   <video id="video" playsinline muted></video><canvas id="overlay"></canvas>
+   <div class="cam-placeholder" id="camPlaceholder"><div class="cam-symbol">◎</div><b>ВИЗУАЛЬНЫЙ КАНАЛ НЕ АКТИВЕН</b><p>Запусти камеру. Система обнаруживает людей в кадре, но не устанавливает личности.</p></div>
+   <div class="scanline"></div><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+  </div>
+  <div class="camera-controls"><button class="btn primary" id="startCamera">▶ ЗАПУСТИТЬ КАМЕРУ</button><button class="btn stop" id="stopCamera">■ ОСТАНОВИТЬ</button></div>
+  <div class="systemline"><span>ОБЪЕКТОВ В КАДРЕ: <b id="peopleNow">0</b></span><span id="clock">--:--:--</span><span>AI MODULE: <b id="aiState">STANDBY</b></span></div>
+  <button class="btn action" id="doButton">⚡ ДОЕБАТЬСЯ ⚡</button>
+  <div class="result" aria-live="polite"><div class="eyebrow">ПОСЛЕДНИЙ ВЕРДИКТ</div><strong id="resultTitle">СИСТЕМА ОЖИДАЕТ КОМАНДУ</strong><p id="resultText">Все модули на связи. Красная кнопка не кусается. Наверное.</p></div>
+  <div class="stats"><div class="stat"><label>ОБНАРУЖЕНО СЕГОДНЯ</label><b id="detectedToday">0</b></div><div class="stat"><label>ОПЕРАЦИЙ СЕГОДНЯ</label><b id="opsToday">0</b></div><div class="stat"><label>ВСЕГО ОПЕРАЦИЙ</label><b id="opsAll">0</b></div></div>
  </div>
- <div class="row tiny muted"><span>ОПЕРАТОР: <b style="color:var(--green)">АКТИВЕН</b></span><span id="clock">--:--:--</span><span>УРОВЕНЬ ХАОСА: <b style="color:var(--pink)">87%</b></span></div>
 </section>
 <section class="page" id="page-log">
- <div class="eyebrow">02 / ЧЁРНЫЙ ЯЩИК</div><div class="section-title">ЖУРНАЛ ДОЕБАТЕЛЬСТВ</div>
- <div class="panel"><div class="row"><div><div class="eyebrow">ОПЕРАЦИЙ ЗА ВСЁ ВРЕМЯ</div><div style="font-size:32px;font-weight:950;color:var(--green)" id="logTotal">0</div></div><span class="pill">LOCAL DATABASE</span></div><div id="logList" class="empty">История пока пуста. Неужели оператор сегодня вёл себя прилично?</div></div>
+ <div class="heading"><div><div class="eyebrow">02 / BLACK BOX</div><div class="section-title">ЖУРНАЛ ОПЕРАЦИЙ</div></div><span class="pill">LOCAL DATABASE</span></div>
+ <div class="panel"><div class="eyebrow">ВСЕГО ЗАПИСЕЙ</div><div style="font-size:34px;font-weight:950;color:var(--cyan)" id="logTotal">0</div><div id="logList" class="empty">История пока пуста. Система ждёт первых записей.</div></div>
  <button class="btn" id="exportLog">⇩ ЭКСПОРТИРОВАТЬ ЖУРНАЛ</button> <button class="btn" id="clearLog">ОЧИСТИТЬ ИСТОРИЮ</button>
 </section>
-<section class="page" id="page-modes">
- <div class="eyebrow">03 / ДОПОЛНИТЕЛЬНЫЕ ПРОТОКОЛЫ</div><div class="section-title">РЕЖИМЫ ХАОСА</div>
- <div class="grid2">
-  <button class="tile" id="excuseBtn"><span class="emoji">🎲</span><b>ГЕНЕРАТОР ПОВОДОВ</b><small>Найти причину из ничего</small></button>
-  <button class="tile" id="missionBtn"><span class="emoji">🧨</span><b>ЗАДАНИЕ ДНЯ</b><small>Проверить оперативную наглость</small></button>
-  <button class="tile" id="achievementBtn"><span class="emoji">🏆</span><b>ДОСТИЖЕНИЯ</b><small>Звания и личные рекорды</small></button>
-  <button class="tile" id="soundBtn"><span class="emoji">🔊</span><b>ЗВУКОВОЙ ХАОС</b><small id="soundLabel">Звуковые эффекты включены</small></button>
+<section class="page" id="page-tools">
+ <div class="heading"><div><div class="eyebrow">03 / UTILITIES</div><div class="section-title">ИНСТРУМЕНТЫ</div></div><span class="pill">NO GAME MODE</span></div>
+ <div class="panel">
+  <div class="eyebrow">ГЕНЕРАТОР ПРЕТЕНЗИЙ</div>
+  <div class="section-title">Нужен повод? Сейчас найдём.</div>
+  <label for="claimCategory">Тип претензии</label>
+  <select id="claimCategory"><option value="random">Сюрприз от системы</option><option value="behavior">Поведение</option><option value="style">Внешний вид и стиль</option><option value="speech">Манера общения</option><option value="existence">Сам факт существования</option><option value="absurd">Абсолютный абсурд</option></select>
+  <div class="result"><div class="eyebrow" id="claimCode">CLAIM FILE // READY</div><strong id="claimTitle">ДЕЛО ЕЩЁ НЕ ОТКРЫТО</strong><p id="claimText">Выбери категорию и запроси претензию. Система не обещает здравого смысла.</p></div>
+  <button class="btn primary" id="newClaim" style="width:100%;margin-top:11px">СФОРМИРОВАТЬ ПРЕТЕНЗИЮ</button>
  </div>
- <div class="panel"><div class="eyebrow">ГЕНЕРАТОР АБСУРДА</div><div class="section-title" id="excuseOutput">Повод ещё не поступил на рассмотрение.</div><p class="tiny muted">Случайные игровые реплики. Никаких реальных претензий к людям.</p><button class="btn pink" id="newExcuse">СГЕНЕРИРОВАТЬ ПОВОД</button></div>
- <div class="panel"><div class="eyebrow">ТЕКУЩЕЕ ЗАДАНИЕ</div><div class="section-title" id="missionOutput">Совершить первую операцию дня.</div><p class="tiny muted" id="missionProgress">Прогресс: 0 / 1</p></div>
- <div class="panel"><div class="eyebrow">ЗВАНИЕ ОПЕРАТОРА</div><div class="section-title" id="rankOutput">СТАЖЁР ХАОСА</div><p class="tiny muted" id="rankDesc">Каждая операция приближает к сомнительной славе.</p></div>
+ <div class="panel"><div class="eyebrow">БЫСТРЫЕ ДЕЙСТВИЯ</div><div class="tile-grid">
+  <button class="tile" id="toolStats"><span class="emoji">▥</span><b>СТАТИСТИКА</b><small>Сводка работы системы</small></button>
+  <button class="tile" id="toolJournal"><span class="emoji">▤</span><b>ЖУРНАЛ</b><small>Последние операции</small></button>
+ </div></div>
 </section>
 <section class="page" id="page-system">
- <div class="eyebrow">04 / СИСТЕМНЫЕ ПАРАМЕТРЫ</div><div class="section-title">НАСТРОЙКИ</div>
- <div class="panel"><div class="row"><b>Звуковые эффекты</b><input id="soundToggle" type="checkbox" checked style="width:22px;height:22px;accent-color:#b7ff35"></div><p class="tiny muted">Кинематографичные электронные эффекты: запуск, захват цели, операция и системные события.</p><div class="row" style="margin-top:15px"><b>Вибрация</b><input id="vibrateToggle" type="checkbox" checked style="width:22px;height:22px;accent-color:#b7ff35"></div><p class="tiny muted">Поддерживается не всеми браузерами.</p></div>
- <div class="panel"><div class="eyebrow">ИНФОРМАЦИЯ</div><b>ДОЕБАТОР 2.0 / HYBRID CHAOS</b><p class="tiny muted">Игровой сканер. Обнаружение выполняется локально в браузере. Личности людей не устанавливаются, кадры и фотографии не сохраняются.</p><p class="tiny muted">Журнал и счётчики хранятся в памяти браузера на этом устройстве.</p></div>
- <button class="btn" id="resetStats">СБРОСИТЬ СТАТИСТИКУ И ЖУРНАЛ</button>
+ <div class="heading"><div><div class="eyebrow">04 / SYSTEM SETTINGS</div><div class="section-title">НАСТРОЙКИ СИСТЕМЫ</div></div><span class="pill">CONFIG</span></div>
+ <div class="panel">
+  <div class="eyebrow">VOICE NOTIFICATIONS</div>
+  <div class="switch-row"><div><b>Голос системы</b><div class="small">Голосовые уведомления о важных событиях</div></div><input id="voiceToggle" type="checkbox" checked></div>
+  <label for="voiceVolume">Громкость речи</label><input id="voiceVolume" type="range" min="0" max="1" step=".05" value=".85">
+  <label for="voiceSelect">Голос устройства</label><select id="voiceSelect"><option value="">Автоматический русский голос</option></select>
+  <button class="btn" id="testVoice" style="width:100%;margin-top:10px">▶ ПРОВЕРИТЬ ГОЛОС</button>
+  <p class="small">Используются голоса, доступные в браузере или Android. Первый запуск речи может потребовать нажатия на экран из-за ограничений браузера.</p>
+ </div>
+ <div class="panel">
+  <div class="eyebrow">AUDIO EFFECTS</div>
+  <div class="switch-row"><div><b>Электронные эффекты</b><div class="small">Импульсы, сигналы и басовые акценты</div></div><input id="soundToggle" type="checkbox" checked></div>
+  <label for="soundVolume">Громкость эффектов</label><input id="soundVolume" type="range" min="0" max="1" step=".05" value=".65">
+  <div class="switch-row"><div><b>Вибрация</b><div class="small">Короткий отклик при операции</div></div><input id="vibrateToggle" type="checkbox" checked></div>
+ </div>
+ <div class="panel"><div class="eyebrow">ABOUT</div><b>ДОЕБАТОР 2.5 / FUTURE SYSTEM</b><p class="small">Игровой визуальный сканер. Распознавание выполняется в браузере. Система не устанавливает личности и не сохраняет кадры или фотографии. Журнал и статистика хранятся локально на устройстве.</p></div>
+ <button class="btn" id="resetStats" style="width:100%">СБРОСИТЬ СТАТИСТИКУ И ЖУРНАЛ</button>
 </section>
 </main>
 <nav>
- <button class="active" data-page="scan"><span>◉</span>СКАНЕР</button><button data-page="log"><span>▤</span>ЖУРНАЛ</button><button data-page="modes"><span>◆</span>РЕЖИМЫ</button><button data-page="system"><span>⚙</span>СИСТЕМА</button>
+ <button class="active" data-page="scan"><span class="ico">◎</span>СКАНЕР</button>
+ <button data-page="log"><span class="ico">▤</span>ЖУРНАЛ</button>
+ <button data-page="tools"><span class="ico">✧</span>ДЕЙСТВИЯ</button>
+ <button data-page="system"><span class="ico">⚙</span>СИСТЕМА</button>
 </nav>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
 <script>
 (()=>{
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toLocaleDateString('ru-RU');
+const $=id=>document.getElementById(id),today=()=>new Date().toLocaleDateString('ru-RU');
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
-let log=read('doebator_log',[]),detected=read('doebator_detected',{}),sound=read('doebator_sound',true),vibrate=read('doebator_vibrate',true),model=null,stream=null,looping=false,people=0,lastDetection=0;
-const excuses=['У него подозрительно уверенная походка. Проверить на самоуверенность.','Слишком спокойно стоит. Так не бывает.','Обнаружен человек с лицом человека, который что-то знает.','Подозрительно нормально выглядит. Исправить ситуацию шуткой.','Система требует внеплановую проверку чувства юмора.','Он явно не ожидал, что сегодня станет частью статистики.','Зафиксирована критическая концентрация невозмутимости.','Похоже, кто-то забыл улыбнуться налоговой инспекции.','Уровень случайности происходящего превышает норму.'];
-const reactions=[['ОПЕРАЦИЯ УСПЕШНА!','Гражданин морально подготовлен к дальнейшему существованию.'],['ПРОТОКОЛ ВЫПОЛНЕН','Система делает вид, что так и было задумано.'],['ХАОС ДОСТАВЛЕН','Оператор снова нажал большую красную кнопку.'],['ЗАДАЧА ВЫПОЛНЕНА','Никаких выводов. Только статистика.'],['ОБСТАНОВКА НАКАЛИЛАСЬ','Рекомендуется сохранять лицо. Любое.']];
-const missions=['Совершить первую операцию дня.','Сгенерировать три абсурдных повода.','Проверить работу всех системных кнопок.','Набрать пять операций. Сегодня вы на службе у хаоса.'];
-let mission=read('doebator_mission',{day:today(),text:''});if(mission.day!==today()||!mission.text){mission={day:today(),text:missions[Math.floor(Math.random()*missions.length)]};localStorage.setItem('doebator_mission',JSON.stringify(mission))}
+let log=read('doebator_log',[]),detected=read('doebator_detected',{}),sound=read('doebator_sound',true),vibrate=read('doebator_vibrate',true),voiceOn=read('doebator_voice',true),soundVolume=read('doebator_sound_volume',.65),voiceVolume=read('doebator_voice_volume',.85),model=null,stream=null,looping=false,people=0,lastDetection=0,lastVoiceDetection=0,voices=[];
+const reactions=[
+['ВЕРДИКТ ВЫНЕСЕН','Система изучила ситуацию и решила не усложнять.'],
+['ОПЕРАЦИЯ СОСТОЯЛАСЬ','Никаких доказательств пользы. Зато есть запись.'],
+['КРИТИЧЕСКАЯ САМООЦЕНКА','Рекомендуется сохранять уверенность. Даже если оснований нет.'],
+['ПРОТОКОЛ ЗАКРЫТ','Вопросов стало больше, но это уже не наша проблема.'],
+['СИТУАЦИЯ ПОД КОНТРОЛЕМ','Контроль условный. Видимость уверенная.'],
+['ЗАПРОС ОБРАБОТАН','Система сделала серьёзное лицо и выдала результат.'],
+['ВНИМАНИЕ ПРИНЯТО','Окружающая реальность уведомлена. Реакция не гарантируется.']
+];
+const claimBank={
+ behavior:[
+ ['НАРУШЕНИЕ ПАУЗЫ','Человек слишком долго молчит. Подозрительно экономит слова.'],
+ ['НЕСАНКЦИОНИРОВАННАЯ УВЕРЕННОСТЬ','Уровень уверенности не подтверждён документально.'],
+ ['ПОДОЗРИТЕЛЬНАЯ ПОХОДКА','Шаги выглядят так, будто у них есть план. Запросить объяснение.'],
+ ['ИЗБЫТОЧНАЯ НЕВОЗМУТИМОСТЬ','Обстановка требует эмоций, а человек не предоставляет.']
+ ],
+ style:[
+ ['ПЕРЕИЗБЫТОК СТИЛЯ','Образ собран слишком уверенно. Кто согласовал финальную версию?'],
+ ['СПОРНЫЙ ВЫБОР ЦВЕТА','Цветовая комбинация вызывает вопросы, на которые никто не просил отвечать.'],
+ ['ПОДОЗРИТЕЛЬНО УДОБНАЯ ОДЕЖДА','Выглядит так, будто человеку действительно комфортно. Проверить законность.'],
+ ['НЕОБОСНОВАННАЯ АККУРАТНОСТЬ','Внешний вид слишком собран для случайного вторника.']
+ ],
+ speech:[
+ ['СЛИШКОМ БЫСТРЫЙ ОТВЕТ','Ответ поступил раньше, чем система успела сформулировать вопрос.'],
+ ['ПЕРЕИЗБЫТОК СЛОВ','Сообщение можно было сократить до взгляда.'],
+ ['НЕПРОВЕРЕННАЯ ИНТОНАЦИЯ','Интонация уверенная. Содержание пока не установлено.'],
+ ['ПОДОЗРИТЕЛЬНОЕ «НУ»','Начало фразы содержит неопределённость повышенной концентрации.']
+ ],
+ existence:[
+ ['ФАКТ ПРИСУТСТВИЯ','Человек находится здесь без предварительного уведомления системы.'],
+ ['НЕСОГЛАСОВАННОЕ СУЩЕСТВОВАНИЕ','Сам факт присутствия не запрещён, но выглядит неожиданно.'],
+ ['ИЗБЫТОЧНАЯ РЕАЛЬНОСТЬ','Объект слишком убедительно вписан в окружающую действительность.'],
+ ['ПРЕБЫВАНИЕ В ПРОСТРАНСТВЕ','Пространство занято. Кто выдал разрешение пространству?']
+ ],
+ absurd:[
+ ['НАРУШЕНИЕ ГРАВИТАЦИОННОГО ЭТИКЕТА','Объект находится на полу без предварительного согласования с потолком.'],
+ ['ПОДОЗРИТЕЛЬНАЯ ФИЗИКА','Система не понимает происходящее, поэтому оформляет претензию.'],
+ ['НЕСАНКЦИОНИРОВАННЫЙ ВТОРНИК','День недели ведёт себя так, будто ему всё можно.'],
+ ['ПРЕВЫШЕНИЕ ЛИМИТА БЫТИЯ','Существование объекта превышает ожидаемые системой показатели.']
+ ]
+};
+let claimNo=0;
 function save(){localStorage.setItem('doebator_log',JSON.stringify(log));localStorage.setItem('doebator_detected',JSON.stringify(detected))}
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2300)}
-let audioCtx=null;
-function audio(){if(!sound)return null;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch{return null}}
-function tone(c,f,t,d,type='sawtooth',vol=.035,endF=null){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(endF)o.frequency.exponentialRampToValueAtTime(Math.max(20,endF),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.025)}
-function noise(c,t,d,vol=.035,filter=1200){const n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=b;f.type='lowpass';f.frequency.value=filter;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);src.stop(t+d)}
-function playSound(kind='tap'){const c=audio();if(!c)return;const t=c.currentTime+.015;switch(kind){case'boot':noise(c,t,.42,.045,900);tone(c,58,t,.55,'sine',.12,125);tone(c,180,t+.12,.24,'triangle',.045,620);tone(c,880,t+.38,.12,'square',.025,1320);tone(c,1320,t+.52,.2,'sine',.035,1760);break;case'lock':tone(c,920,t,.09,'sine',.045,520);tone(c,1480,t+.075,.13,'triangle',.035,1120);noise(c,t+.03,.07,.018,3600);break;case'fire':noise(c,t,.19,.085,650);tone(c,72,t,.34,'sine',.16,38);tone(c,155,t+.025,.22,'sawtooth',.045,48);tone(c,740,t+.12,.16,'square',.022,210);tone(c,1180,t+.22,.12,'triangle',.025,640);break;case'verdict':tone(c,520,t,.12,'triangle',.035,760);tone(c,760,t+.11,.12,'triangle',.04,980);tone(c,980,t+.22,.2,'sine',.04,660);break;case'win':[523,659,784,1047].forEach((f,i)=>tone(c,f,t+i*.105,.23,'triangle',.04,f*1.01));noise(c,t+.28,.22,.025,4200);break;case'error':tone(c,210,t,.22,'sawtooth',.055,95);tone(c,160,t+.24,.3,'square',.045,65);noise(c,t+.22,.16,.025,500);break;case'tap':tone(c,440,t,.045,'sine',.018,620);break;case'stop':tone(c,420,t,.12,'triangle',.035,130);break;default:tone(c,520,t,.08,'sine',.025,760)}}
-function beep(freq=520,duration=.08){playSound('tap')}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2400)}
+function speech(text){if(!voiceOn||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.volume=Number(voiceVolume);u.rate=.94;u.pitch=.88;const selected=$('voiceSelect').value;const v=voices.find(x=>x.name===selected);if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){console.warn('Speech error',e)}}
+function loadVoices(){if(!('speechSynthesis'in window))return;voices=speechSynthesis.getVoices();const s=$('voiceSelect'),old=s.value;s.innerHTML='<option value="">Автоматический русский голос</option>';voices.filter(v=>v.lang.toLowerCase().startsWith('ru')).forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name;s.appendChild(o)});if(old)s.value=old}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function audio(){if(!sound)return null;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audio.ctx=audio.ctx||new AC();if(audio.ctx.state==='suspended')audio.ctx.resume();return audio.ctx}catch{return null}}
+function tone(c,f,t,d,type='sawtooth',vol=.035,endF=null){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(endF)o.frequency.exponentialRampToValueAtTime(Math.max(20,endF),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol*soundVolume),t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.025)}
+function noise(c,t,d,vol=.035,filter=1200){const n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=b;f.type='lowpass';f.frequency.value=filter;g.gain.setValueAtTime(Math.max(.0002,vol*soundVolume),t);g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);src.stop(t+d)}
+function playSound(kind){const c=audio();if(!c)return;const t=c.currentTime+.015;switch(kind){
+case'boot':noise(c,t,.36,.045,900);tone(c,58,t,.5,'sine',.12,125);tone(c,190,t+.13,.23,'triangle',.045,620);tone(c,880,t+.36,.12,'square',.025,1320);tone(c,1320,t+.5,.18,'sine',.035,1760);break;
+case'lock':tone(c,920,t,.09,'sine',.045,520);tone(c,1480,t+.075,.13,'triangle',.035,1120);noise(c,t+.03,.07,.018,3600);break;
+case'fire':noise(c,t,.19,.085,650);tone(c,72,t,.34,'sine',.16,38);tone(c,155,t+.025,.22,'sawtooth',.045,48);tone(c,740,t+.12,.16,'square',.022,210);break;
+case'verdict':tone(c,520,t,.12,'triangle',.035,760);tone(c,760,t+.11,.12,'triangle',.04,980);tone(c,980,t+.22,.2,'sine',.04,660);break;
+case'error':tone(c,210,t,.22,'sawtooth',.055,95);tone(c,160,t+.24,.3,'square',.045,65);noise(c,t+.22,.16,.025,500);break;
+case'stop':tone(c,420,t,.12,'triangle',.035,130);break;
+case'tap':tone(c,440,t,.045,'sine',.018,620);break;
+}}
 function opsToday(){return log.filter(x=>x.day===today()).length}
 function render(){
 $('detectedToday').textContent=detected[today()]||0;$('opsToday').textContent=opsToday();$('opsAll').textContent=log.length;$('logTotal').textContent=log.length;
-$('logList').innerHTML=log.length?log.slice(0,100).map(x=>`<div class="entry"><div class="row"><b>${x.time} · ${x.title}</b><span class="count">+1</span></div><small>${x.day} · ${x.text}</small></div>`).join(''):'<div class="empty">История пока пуста. Неужели оператор сегодня вёл себя прилично?</div>';
-$('missionOutput').textContent=mission.text;$('missionProgress').textContent='Операции сегодня: '+opsToday();
-let n=log.length,rank=n>=100?'ЛЕГЕНДА РАЙОННОГО ХАОСА':n>=50?'ГЕНЕРАЛ ДОЕБАТЕЛЬСТВА':n>=20?'МАСТЕР НЕСВОЕВРЕМЕННЫХ ВОПРОСОВ':n>=5?'МЛАДШИЙ СПЕЦИАЛИСТ':'СТАЖЁР ХАОСА';$('rankOutput').textContent=rank;$('rankDesc').textContent='Всего операций: '+n+'. Следующее звание уже где-то нервничает.';
-$('soundToggle').checked=sound;$('soundLabel').textContent=sound?'Звуковые эффекты включены':'Звуковые эффекты выключены';$('vibrateToggle').checked=vibrate;
+$('logList').innerHTML=log.length?log.slice(0,150).map(x=>`<div class="entry"><b>${x.time} · ${x.title}</b><small>${x.day} · ${x.text}</small></div>`).join(''):'<div class="empty">История пока пуста. Система ждёт первых записей.</div>';
+$('voiceToggle').checked=voiceOn;$('soundToggle').checked=sound;$('vibrateToggle').checked=vibrate;$('voiceVolume').value=voiceVolume;$('soundVolume').value=soundVolume;
 }
-function addOperation(){const r=reactions[Math.floor(Math.random()*reactions.length)],now=new Date();log.unshift({day:today(),time:now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),title:r[0],text:r[1]});save();$('resultTitle').textContent=r[0];$('resultText').textContent=r[1];$('scanBar').style.width=(20+Math.random()*80)+'%';playSound('fire');setTimeout(()=>playSound('verdict'),260);if(vibrate&&navigator.vibrate)navigator.vibrate(45);render();toast('Операция записана в журнал. +1');}
-function genExcuse(){const s=excuses[Math.floor(Math.random()*excuses.length)];$('excuseOutput').textContent=s;playSound('verdict')}
+function addOperation(){const r=reactions[Math.floor(Math.random()*reactions.length)],now=new Date();log.unshift({day:today(),time:now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),title:r[0],text:r[1]});save();$('resultTitle').textContent=r[0];$('resultText').textContent=r[1];playSound('fire');setTimeout(()=>playSound('verdict'),260);speech('Принято. '+r[0]+'. '+r[1]);if(vibrate&&navigator.vibrate)navigator.vibrate(45);render();toast('Операция записана в журнал')}
+function generateClaim(){let key=$('claimCategory').value;if(key==='random')key=['behavior','style','speech','existence','absurd'][Math.floor(Math.random()*5)];const list=claimBank[key],item=list[Math.floor(Math.random()*list.length)];claimNo++;$('claimCode').textContent='CLAIM FILE // № '+String(claimNo).padStart(4,'0');$('claimTitle').textContent=item[0];$('claimText').textContent=item[1];playSound('verdict')}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+b.dataset.page));playSound('tap')}));
-$('doButton').onclick=addOperation;$('newExcuse').onclick=genExcuse;$('excuseBtn').onclick=()=>{document.querySelector('[data-page="modes"]').click();genExcuse()};$('missionBtn').onclick=()=>{document.querySelector('[data-page="modes"]').click();toast('Задание дня: '+mission.text)};$('achievementBtn').onclick=()=>{document.querySelector('[data-page="modes"]').click();toast('Ваше звание: '+$('rankOutput').textContent)};$('soundBtn').onclick=()=>{sound=!sound;render();toast(sound?'Звук включён':'Звук выключен')};
-$('soundToggle').onchange=e=>{sound=e.target.checked;localStorage.setItem('doebator_sound',JSON.stringify(sound));render()};$('vibrateToggle').onchange=e=>{vibrate=e.target.checked;localStorage.setItem('doebator_vibrate',JSON.stringify(vibrate))};
-$('clearLog').onclick=()=>{if(confirm('Удалить всю историю операций?')){log=[];save();render();toast('Журнал очищен')}};$('resetStats').onclick=()=>{if(confirm('Сбросить всю статистику и журнал?')){log=[];detected={};save();render();toast('Данные сброшены')}};$('exportLog').onclick=()=>{const blob=new Blob([JSON.stringify(log,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='doebator-journal.json';a.click();URL.revokeObjectURL(a.href)};
-async function startCamera(){if(stream)return;try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Камера недоступна. Открой сайт по HTTPS в обычном браузере.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});$('video').srcObject=stream;$('video').style.display='block';$('camPlaceholder').style.display='none';await $('video').play();$('cameraState').textContent='КАМЕРА ONLINE';$('cameraState').style.color='var(--green)';$('detectorState').textContent='ЗАГРУЗКА МОДЕЛИ';playSound('boot');if(!model){if(!window.cocoSsd)throw Error('Не загрузилась библиотека распознавания. Проверь интернет.');model=await cocoSsd.load({base:'lite_mobilenet_v2'})}$('detectorState').textContent='СКАНИРОВАНИЕ АКТИВНО';looping=true;detectLoop()}catch(e){toast('Ошибка камеры: '+e.message);stopCamera()}}
-async function detectLoop(){if(!looping||!model)return;const v=$('video');if(v.readyState>=2){try{const predictions=await model.detect(v),peopleFound=predictions.filter(p=>p.class==='person'&&p.score>.5);people=peopleFound.length;$('peopleNow').textContent=people;const c=$('overlay'),ctx=c.getContext('2d');c.width=v.videoWidth;c.height=v.videoHeight;ctx.clearRect(0,0,c.width,c.height);peopleFound.forEach(p=>{const [x,y,w,h]=p.bbox;ctx.strokeStyle='#b7ff35';ctx.lineWidth=Math.max(3,c.width/220);ctx.shadowColor='#b7ff35';ctx.shadowBlur=14;ctx.strokeRect(x,y,w,h);ctx.shadowBlur=0;ctx.fillStyle='#b7ff35';ctx.font=`bold ${Math.max(14,c.width/35)}px sans-serif`;ctx.fillText('ОБЪЕКТ '+Math.round(p.score*100)+'%',x,Math.max(18,y-7))});if(people>0&&Date.now()-lastDetection>5000){detected[today()]=(detected[today()]||0)+people;lastDetection=Date.now();save();render();playSound('lock')}}catch(e){console.warn(e)}}requestAnimationFrame(detectLoop)}
-function stopCamera(){looping=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').srcObject=null;$('video').style.display='none';$('camPlaceholder').style.display='block';$('overlay').getContext('2d').clearRect(0,0,$('overlay').width,$('overlay').height);$('cameraState').textContent='КАМЕРА OFFLINE';$('cameraState').style.color='var(--muted)';$('detectorState').textContent='МОДУЛЬ ОЖИДАЕТ';$('peopleNow').textContent='0'}
-$('startCamera').onclick=startCamera;$('stopCamera').onclick=()=>{stopCamera();playSound('stop')};document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
-setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('ru-RU'),1000);render();
+$('doButton').onclick=addOperation;$('newClaim').onclick=generateClaim;
+$('toolJournal').onclick=()=>document.querySelector('[data-page="log"]').click();
+$('toolStats').onclick=()=>{toast('Сегодня: '+(detected[today()]||0)+' обнаружений, '+opsToday()+' операций. Всего: '+log.length)};
+$('voiceToggle').onchange=e=>{voiceOn=e.target.checked;localStorage.setItem('doebator_voice',JSON.stringify(voiceOn));if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
+$('voiceVolume').oninput=e=>{voiceVolume=Number(e.target.value);localStorage.setItem('doebator_voice_volume',JSON.stringify(voiceVolume))};
+$('voiceSelect').onchange=()=>localStorage.setItem('doebator_voice_name',$('voiceSelect').value);
+$('soundToggle').onchange=e=>{sound=e.target.checked;localStorage.setItem('doebator_sound',JSON.stringify(sound))};
+$('soundVolume').oninput=e=>{soundVolume=Number(e.target.value);localStorage.setItem('doebator_sound_volume',JSON.stringify(soundVolume))};
+$('vibrateToggle').onchange=e=>{vibrate=e.target.checked;localStorage.setItem('doebator_vibrate',JSON.stringify(vibrate))};
+$('testVoice').onclick=()=>{speech('Система Доебатор активна. Голосовой канал работает штатно.');playSound('verdict')};
+$('clearLog').onclick=()=>{if(confirm('Удалить всю историю операций?')){log=[];save();render();toast('Журнал очищен')}};
+$('resetStats').onclick=()=>{if(confirm('Сбросить всю статистику и журнал?')){log=[];detected={};save();render();toast('Данные сброшены')}};
+$('exportLog').onclick=()=>{const blob=new Blob([JSON.stringify(log,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='doebator-journal.json';a.click();URL.revokeObjectURL(a.href)};
+async function startCamera(){
+ if(stream)return;
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw Error('Камера недоступна. Открой сайт по HTTPS в обычном браузере.');
+  playSound('boot');speech('Сканирование запускается. Визуальный канал активирован.');
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+  $('video').srcObject=stream;$('video').style.display='block';$('camPlaceholder').style.display='none';await $('video').play();
+  $('cameraState').textContent='КАМЕРА ONLINE';$('detectorState').textContent='ЗАГРУЗКА МОДЕЛИ';$('aiState').textContent='LOADING';
+  if(!model){if(!window.cocoSsd)throw Error('Не загрузилась библиотека распознавания. Проверь интернет.');model=await cocoSsd.load({base:'lite_mobilenet_v2'})}
+  $('detectorState').textContent='СКАНИРОВАНИЕ АКТИВНО';$('aiState').textContent='ACTIVE';looping=true;detectLoop();
+ }catch(e){playSound('error');speech('Ошибка камеры. Проверь разрешение и подключение камеры.');toast('Ошибка камеры: '+e.message);stopCamera(false)}
+}
+async function detectLoop(){
+ if(!looping||!model)return;const v=$('video');
+ if(v.readyState>=2){try{
+  const predictions=await model.detect(v),found=predictions.filter(p=>p.class==='person'&&p.score>.5);people=found.length;$('peopleNow').textContent=people;
+  const c=$('overlay'),ctx=c.getContext('2d');c.width=v.videoWidth;c.height=v.videoHeight;ctx.clearRect(0,0,c.width,c.height);
+  found.forEach(p=>{const [x,y,w,h]=p.bbox;ctx.strokeStyle='#35f4e4';ctx.lineWidth=Math.max(3,c.width/220);ctx.shadowColor='#35f4e4';ctx.shadowBlur=15;ctx.strokeRect(x,y,w,h);ctx.shadowBlur=0;ctx.fillStyle='#35f4e4';ctx.font=`bold ${Math.max(14,c.width/35)}px sans-serif`;ctx.fillText('CONTACT '+Math.round(p.score*100)+'%',x,Math.max(18,y-7))});
+  if(people>0&&Date.now()-lastDetection>5000){detected[today()]=(detected[today()]||0)+people;lastDetection=Date.now();save();render();playSound('lock');if(Date.now()-lastVoiceDetection>25000){speech('Есть контакт. Объект обнаружен.');lastVoiceDetection=Date.now()}}
+ }catch(e){console.warn(e)}}
+ if(looping)requestAnimationFrame(detectLoop)
+}
+function stopCamera(announce=true){
+ const wasOn=!!stream||looping;looping=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ $('video').srcObject=null;$('video').style.display='none';$('camPlaceholder').style.display='grid';
+ const c=$('overlay').getContext('2d');c.clearRect(0,0,$('overlay').width,$('overlay').height);
+ $('cameraState').textContent='КАМЕРА OFFLINE';$('detectorState').textContent='МОДУЛЬ ОЖИДАЕТ';$('aiState').textContent='STANDBY';$('peopleNow').textContent='0';
+ if(announce&&wasOn){playSound('stop');speech('Сканирование завершено. Все свободны.')}
+}
+$('startCamera').onclick=startCamera;$('stopCamera').onclick=()=>stopCamera(true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera(false)});
+setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('ru-RU'),1000);
+const savedVoice=read('doebator_voice_name','');render();loadVoices();if(savedVoice)setTimeout(()=>$('voiceSelect').value=savedVoice,250);
+setTimeout(()=>speech('Система Доебатор активирована. Добро пожаловать.'),900);
 })();
 </script>
 </body></html>
