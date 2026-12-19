@@ -1,145 +1,249 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d13">
-<title>ДОЕБАТОР // BUILD 3.4</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d13">
+<meta name="description" content="Доебатор - карманная система наблюдения, поводов и полезного безобразия.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>ДОЕБАТОР // BUILD 4.0</title>
 <style>
-:root{color-scheme:dark;--bg:#080d13;--panel:#111d27;--panel2:#172936;--line:#35515f;--cyan:#42f0e5;--pink:#ff4d9d;--lime:#d4ff55;--muted:#91a9b4;--white:#effbfc;--shadow:0 12px 32px #0008}*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--white);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% -12%,#21404d 0,transparent 48%),linear-gradient(160deg,#0b131b,#070b10 72%);min-height:100vh}button,input{font:inherit}button{color:inherit;cursor:pointer;touch-action:manipulation}.app{max-width:980px;margin:auto;padding:14px 14px calc(100px + env(safe-area-inset-bottom))}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px}.brand{font-size:clamp(23px,6vw,32px);font-weight:1000;letter-spacing:.08em;text-shadow:0 0 18px #42f0e533}.brand span{color:var(--cyan)}.status{font-size:10px;letter-spacing:.12em;font-weight:900;color:var(--lime);border:1px solid #d4ff5566;padding:7px 9px;border-radius:4px;text-align:center}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat,.panel{background:linear-gradient(145deg,#192d39,#0d1720 75%);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:10px 12px}.stat b{display:block;color:var(--cyan);font-size:clamp(22px,6vw,29px);line-height:1.1}.stat small{font-size:9px;color:var(--muted);letter-spacing:.1em;font-weight:800}.panel{padding:13px;margin-bottom:12px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}.kicker{color:var(--lime);font-size:10px;letter-spacing:.15em;font-weight:950}.subtle{font-size:10px;color:var(--muted)}.page{display:none}.page.active{display:block}.camera{position:sticky;top:8px;z-index:8;width:100%;aspect-ratio:4/3;min-height:250px;max-height:62vh;overflow:hidden;border:1px solid #4b7480;border-radius:12px;background:radial-gradient(ellipse at center,#162c37,#03070a 75%);box-shadow:inset 0 0 40px #000b}.camera video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;background:#03070a}.camera canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;touch-action:manipulation;cursor:crosshair}.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px;background:radial-gradient(ellipse at center,#18303b,#060a0e 75%);color:var(--muted);z-index:2}.placeholder strong{color:var(--white);letter-spacing:.13em;font-size:13px}.placeholder small{max-width:270px;margin-top:8px;font-size:11px;line-height:1.55}.scanline{position:absolute;left:0;right:0;top:0;height:2px;z-index:3;background:linear-gradient(90deg,transparent,var(--cyan),white,var(--pink),transparent);box-shadow:0 0 14px var(--cyan);animation:scan 4.5s linear infinite;pointer-events:none;opacity:.8}@keyframes scan{to{top:100%}}.camera-corner{position:absolute;width:24px;height:24px;border-color:var(--cyan);border-style:solid;z-index:3;opacity:.85;pointer-events:none}.tl{top:8px;left:8px;border-width:2px 0 0 2px}.tr{top:8px;right:8px;border-width:2px 2px 0 0}.bl{bottom:8px;left:8px;border-width:0 0 2px 2px}.br{bottom:8px;right:8px;border-width:0 2px 2px 0}.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.mode-switch .btn.active{border-color:var(--lime);color:var(--lime);box-shadow:inset 0 0 16px #d4ff5518}.mode-hint{font-size:10px;color:var(--muted);margin:0 2px 8px;line-height:1.45}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.btn{border:1px solid #456574;border-radius:10px;padding:12px 10px;background:linear-gradient(145deg,#263f4c,#101b24);font-size:11px;font-weight:950;letter-spacing:.07em;box-shadow:0 5px 13px #0006;min-height:46px}.btn:active,.tool:active,.nav button:active{transform:translateY(1px);filter:brightness(1.2)}.primary{border-color:var(--cyan);background:linear-gradient(125deg,#167f83,#174b5a 60%,#263349)}.danger{border-color:#b34a70;background:linear-gradient(125deg,#762342,#311a2c)}.big{width:100%;min-height:76px;margin-top:10px;border:1px solid #ff85ba;border-radius:13px;background:linear-gradient(110deg,#5b1d45,#c52e78 48%,#48254f);font-size:clamp(22px,6vw,27px);font-weight:1000;letter-spacing:.12em;box-shadow:0 0 24px #ff4d9d30,0 8px 18px #0008}.big:active{filter:brightness(1.2);transform:scale(.995)}.verdict{margin-top:11px;padding:13px;border:1px solid #80506c;border-radius:11px;background:linear-gradient(120deg,#241a2a,#151722)}.verdict p{margin:7px 0 0;font-weight:750}.targets-head{display:flex;justify-content:space-between;align-items:center;margin:15px 0 8px}.target-list{display:grid;gap:8px}.target-card{border:1px solid #46616d;border-radius:11px;background:linear-gradient(145deg,#1b303a,#0e1820);padding:11px}.target-card.selected{border-color:var(--lime);box-shadow:0 0 0 1px #d4ff5533}.target-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.target-name{font-weight:1000;color:var(--cyan);letter-spacing:.1em;font-size:12px}.target-meta{font-size:10px;color:var(--muted)}.target-reason{font-size:13px;margin:8px 0 10px}.target-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.target-actions .btn{min-height:39px;padding:8px}.empty-targets{padding:13px;border:1px dashed #49616c;border-radius:10px;color:var(--muted);font-size:12px;text-align:center}.note{font-size:10px;line-height:1.55;color:var(--muted);margin-top:12px}.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#080e14ed;border-top:1px solid #34505d;backdrop-filter:blur(16px)}.nav button{min-height:62px;border:1px solid #304a56;border-radius:10px;background:linear-gradient(145deg,#1b2c36,#0c151c);color:#9cb3bc;font-size:9px;font-weight:950;letter-spacing:.04em}.nav button span{display:block;font-size:19px;margin-bottom:1px}.nav button.active{border-color:var(--cyan);color:var(--cyan);box-shadow:inset 0 0 16px #42f0e51a}.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tool{text-align:left;min-height:100px;border:1px solid #3c5965;border-radius:11px;padding:12px;background:linear-gradient(145deg,#203744,#101a23);box-shadow:0 6px 15px #0005}.tool b{display:block;color:var(--cyan);font-size:11px;letter-spacing:.06em}.tool small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:7px}.result{padding:13px;border:1px solid #75506b;border-radius:10px;background:#1e1925;margin-top:11px;font-weight:700}.log{padding:11px 0;border-bottom:1px solid #2c414b;font-size:12px}.log time{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #2a414b;font-size:12px}.setting:last-child{border-bottom:0}input[type=checkbox]{width:21px;height:21px;accent-color:var(--cyan)}input[type=range]{width:125px;accent-color:var(--cyan)}.boot{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 40%,#203b47,#060a0e 72%);transition:opacity .35s}.boot.hide{opacity:0;pointer-events:none}.bunker{width:min(620px,100%);padding:28px 20px;text-align:center;background:linear-gradient(145deg,#35454c,#111b22 22%,#202f37 55%,#0a1116);border:6px ridge #52646b;box-shadow:0 25px 90px #000}.bar{height:7px;background:#05090c;border:1px solid #71858c;margin:5px 4px 20px}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime),var(--pink));animation:load 2.4s ease forwards}@keyframes load{to{width:100%}}.word{font-size:11px;letter-spacing:.34em;color:var(--lime);font-weight:1000}.title{font-size:clamp(39px,11vw,72px);font-weight:1000;letter-spacing:.04em;background:linear-gradient(#fff,#a9bdc2 42%,#536b75 55%,#edf7f7 76%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #42f0e533)}.sub{font-size:10px;letter-spacing:.15em;color:#a6bbc1;margin:7px 0 17px}.boot .note{margin:10px 0 18px}.boot .btn{width:100%;max-width:310px}.boot .skip{display:block;margin:10px auto 0;border:0;background:none;color:#a6bbc1;text-decoration:underline;font-size:11px}.toast{position:fixed;z-index:30;left:50%;bottom:88px;transform:translateX(-50%);background:#152630;border:1px solid var(--cyan);border-radius:9px;padding:10px 14px;max-width:90%;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.hidden{display:none!important}
-@media(min-width:700px){.app{padding-top:22px}.camera{aspect-ratio:16/9;max-height:600px}.panel{padding:17px}.tools{grid-template-columns:repeat(3,1fr)}.target-list{grid-template-columns:repeat(2,1fr)}}
+:root{
+ --bg:#080d13;--panel:#101a23;--panel2:#14232d;--line:#29414d;--muted:#89a1aa;
+ --text:#e9f4f4;--cyan:#42f0e5;--lime:#d4ff55;--pink:#ff4d9d;--amber:#ffbd59;
+ --danger:#ff647c;--radius:18px;--navh:70px;
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 50% -20%,#193541 0%,#080d13 54%);min-height:100vh;padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 18px)}
+button,input,select{font:inherit}
+button{color:inherit;cursor:pointer}
+.app{width:min(100%,760px);margin:0 auto;padding:16px 14px 28px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 16px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:44px;height:44px;border:1px solid #47717a;border-radius:13px;background:linear-gradient(145deg,#173b45,#0b1118);display:grid;place-items:center;box-shadow:0 0 22px #42f0e51c}
+.brand-mark svg{width:31px;height:31px}
+.brand-name{font-weight:950;letter-spacing:.11em;font-size:17px}
+.brand-sub{font-size:9px;color:var(--cyan);letter-spacing:.2em;margin-top:3px}
+.status{font-size:10px;color:var(--lime);border:1px solid #657c3a;border-radius:99px;padding:7px 10px;letter-spacing:.12em;white-space:nowrap}
+.screen{display:none;animation:appear .2s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:5px 2px 13px;gap:10px}
+h1{font-size:22px;line-height:1.05;margin:0;font-weight:900;letter-spacing:.025em}
+.kicker{font-size:10px;color:var(--cyan);letter-spacing:.18em;margin-bottom:7px}
+.subtle{color:var(--muted);font-size:12px;line-height:1.5}
+.panel{background:linear-gradient(145deg,#14232d,#0d151d);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 12px 30px #0003;margin-bottom:12px}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px}
+.tag{font-size:9px;color:var(--cyan);border:1px solid #28646a;border-radius:99px;padding:5px 8px;letter-spacing:.08em}
+.camera-wrap{position:sticky;top:0;z-index:5;background:#080d13;padding:0 0 10px}
+.camera-shell{position:relative;overflow:hidden;border:1px solid #3c6670;border-radius:20px;background:#05090d;aspect-ratio:4/3;max-height:52vh;box-shadow:0 0 0 4px #42f0e50a,0 12px 35px #0008}
+#camera{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(1)}
+#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle,#18333c,#080d13 70%)}
+.camera-placeholder strong{display:block;font-size:16px;letter-spacing:.12em;margin:10px 0}
+.camera-placeholder span{font-size:11px;color:var(--muted);line-height:1.5}
+.camera-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;pointer-events:none}
+.hud-pill{background:#071017d9;border:1px solid #3b6973;border-radius:99px;padding:6px 9px;font-size:9px;letter-spacing:.1em;color:var(--cyan);backdrop-filter:blur(8px)}
+.camera-bottom{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.camera-bottom .hud-pill{color:var(--lime)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.btn{border:1px solid #37616b;border-radius:13px;padding:13px 12px;background:linear-gradient(145deg,#1a3943,#10202a);font-weight:900;font-size:11px;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 1px #ffffff12,0 5px 12px #0003;transition:.15s}
+.btn:active{transform:translateY(1px);filter:brightness(1.2)}
+.btn.primary{background:linear-gradient(135deg,#b7ed43,#76a92c);color:#10170b;border-color:#d4ff55}
+.btn.cyan{background:linear-gradient(135deg,#2b777c,#16444c);border-color:#42f0e5}
+.btn.pink{background:linear-gradient(135deg,#8b2858,#4b1937);border-color:#c94c8a}
+.btn.ghost{background:#101a23;border-color:#29414d;color:#b8cbd0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#09131a;border:1px solid #243b45;border-radius:13px;padding:11px 9px}
+.stat b{font-size:21px;display:block;color:var(--lime);font-variant-numeric:tabular-nums}
+.stat span{font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.target-list{display:grid;gap:7px}
+.target{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#0a141b;border:1px solid #29414d;border-radius:12px;padding:10px 11px;width:100%}
+.target.selected{border-color:var(--lime);box-shadow:0 0 0 1px #d4ff5540}
+.target strong{font-size:12px}
+.target small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.target .confidence{font-size:11px;color:var(--cyan);white-space:nowrap}
+.reason{font-size:13px;line-height:1.55;background:#09131a;border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:13px;margin:8px 0}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.action-card{border:1px solid #29414d;background:#0b151d;border-radius:13px;padding:12px;text-align:left;min-height:82px}
+.action-card b{display:block;font-size:12px;margin-bottom:5px}
+.action-card span{font-size:10px;color:var(--muted);line-height:1.4}
+.entry{border-bottom:1px solid #243944;padding:11px 0}
+.entry:last-child{border:0}
+.entry-top{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted);margin-bottom:5px}
+.entry p{font-size:12px;line-height:1.5;margin:0}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #243944;font-size:12px}
+.field:last-child{border:0}
+.field input[type=range]{width:45%;accent-color:var(--cyan)}
+.field select{background:#09131a;color:var(--text);border:1px solid #35535d;border-radius:9px;padding:7px}
+.switch{accent-color:var(--lime);width:18px;height:18px}
+.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#080d13ed;border-top:1px solid #29414d;backdrop-filter:blur(16px)}
+.nav-inner{width:min(100%,760px);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.nav-btn{border:1px solid transparent;border-radius:12px;background:transparent;color:#78919a;padding:8px 4px 6px;font-size:9px;letter-spacing:.08em;font-weight:800}
+.nav-btn .ico{font-size:18px;display:block;margin-bottom:3px}
+.nav-btn.active{color:var(--lime);background:#1b2b26;border-color:#617b3b}
+.toast{position:fixed;z-index:40;left:50%;bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 16px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d4ff55;color:#10170b;border-radius:99px;padding:10px 16px;font-size:11px;font-weight:900;box-shadow:0 8px 25px #0008;transition:.2s;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.boot{position:fixed;inset:0;z-index:60;background:#080d13;display:grid;place-items:center;transition:opacity .4s}
+.boot.hide{opacity:0;pointer-events:none}
+.boot-inner{text-align:center;width:min(78%,340px)}
+.boot-logo{width:90px;height:90px;margin:0 auto 20px}
+.boot-label{font-size:11px;letter-spacing:.35em;color:var(--lime);font-weight:900}
+.boot-name{font-size:26px;font-weight:1000;letter-spacing:.13em;margin:7px 0 18px}
+.boot-line{height:3px;background:#203640;border-radius:9px;overflow:hidden}
+.boot-line i{display:block;width:40%;height:100%;background:var(--cyan);animation:load 1s ease-in-out infinite alternate}
+@keyframes load{to{transform:translateX(150%)}}
+.footer-note{text-align:center;color:#607781;font-size:9px;line-height:1.5;padding:8px}
+@media(min-width:600px){.app{padding-top:22px}.camera-shell{max-height:480px}.camera-wrap{position:relative}}
 </style>
 </head>
 <body>
-<div class="boot" id="boot"><div class="bunker"><div class="bar"><i></i></div><div class="word">РАСЧЕХЛЯЕМ</div><div class="title">ДОЕБАТОР</div><div class="sub">BUILD 3.4 // MULTI-TARGET SCANNER</div><div class="note">[ OK ] ИНТЕРФЕЙС ЗАГРУЖЕН<br>[ OK ] МОДУЛЬ ЮМОРА ГОТОВ<br>[ ... ] ОЖИДАНИЕ ОПЕРАТОРА</div><button class="btn primary" id="start">НАЧАТЬ РАБОТУ</button><button class="skip" id="skip">Пропустить заставку</button></div></div>
-<main class="app">
-<header class="top"><div class="brand">ДОЕБ<span>АТОР</span></div><div class="status" id="sys">СИСТЕМА ОЖИДАЕТ</div></header>
-<div class="stats"><div class="stat"><b id="people">0</b><small>ЦЕЛЕЙ В КАДРЕ</small></div><div class="stat"><b id="today">0</b><small>СЕГОДНЯ</small></div><div class="stat"><b id="total">0</b><small>ВСЕГО ОПЕРАЦИЙ</small></div></div>
-<section id="scanner" class="page active"><div class="panel"><div class="section-head"><div class="kicker">01 // ВИЗУАЛЬНЫЙ СКАНЕР</div><div class="subtle" id="modelStatus">МОДЕЛЬ НЕ ЗАГРУЖЕНА</div></div>
-<div class="camera" id="camera"><video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas><div class="placeholder" id="placeholder"><strong>КАМЕРА НЕ АКТИВНА</strong><small>Включи камеру. Система будет искать людей и отмечать каждую обнаруженную цель.</small></div><div class="scanline"></div><i class="camera-corner tl"></i><i class="camera-corner tr"></i><i class="camera-corner bl"></i><i class="camera-corner br"></i></div>
-<div class="mode-switch"><button class="btn active" id="manualMode">РУЧНОЙ РЕЖИМ</button><button class="btn" id="autoMode">АВТОСКАНИРОВАНИЕ</button></div><div class="mode-hint" id="modeHint">Ручной режим: выбери цель на изображении или в списке, затем сформируй повод и запусти действие.</div><div class="controls"><button class="btn primary" id="cameraOn">ВКЛЮЧИТЬ КАМЕРУ</button><button class="btn danger" id="cameraOff">ОСТАНОВИТЬ СКАНИРОВАНИЕ</button></div><div class="controls"><button class="btn" id="switchCamera">ПЕРЕКЛЮЧИТЬ КАМЕРУ</button><button class="btn" id="rescan">ПОВТОРИТЬ СКАНИРОВАНИЕ</button></div>
-<button class="big" id="doAll">ДОЕБАТЬСЯ</button><div class="verdict"><div class="kicker" style="color:var(--pink)">ПОСЛЕДНИЙ ВЕРДИКТ</div><p id="verdict">Система готова. Повод найдётся даже у табуретки, но пока наблюдаем.</p></div>
-<div class="targets-head"><div class="kicker">ОБНАРУЖЕННЫЕ ЦЕЛИ</div><div class="subtle" id="targetCount">0 ОБЪЕКТОВ</div></div><div class="target-list" id="targetList"><div class="empty-targets">Целей пока нет. Включи камеру, чтобы начать наблюдение.</div></div>
-<div class="note">Распознавание выполняется в браузере на устройстве. Личности не устанавливаются, лица не идентифицируются, видео и кадры не записываются. Для загрузки модели требуется интернет. Камера работает только после твоего разрешения.</div></div></section>
-<section id="journal" class="page"><div class="panel"><div class="section-head"><div class="kicker">02 // ЖУРНАЛ ОПЕРАЦИЙ</div><button class="btn" id="clearLog" style="min-height:36px;padding:7px 10px">ОЧИСТИТЬ</button></div><div id="logs">Операций пока нет. Подозрительно тихо.</div></div></section>
-<section id="actions" class="page"><div class="panel"><div class="kicker" style="margin-bottom:12px">03 // ИНСТРУМЕНТЫ ВОЗДЕЙСТВИЯ</div><div class="tools">
-<button class="tool" data-tool="excuse"><b>ГЕНЕРАТОР ОТМАЗОК</b><small>Убедительная причина, почему всё пошло именно так.</small></button>
-<button class="tool" data-tool="question"><b>НЕУДОБНЫЙ ВОПРОС</b><small>Вопрос, после которого в комнате интереснее.</small></button>
-<button class="tool" data-tool="compliment"><b>КОМПЛИМЕНТ С ПОДВОХОМ</b><small>Похвала. Почти без подвоха.</small></button>
-<button class="tool" data-tool="reset"><b>СБРОС ВАЖНОСТИ</b><small>Напоминание о масштабе происходящего.</small></button>
-<button class="tool" data-tool="random"><b>СЛУЧАЙНЫЙ ДОЁБ</b><small>Новый повод без объяснений.</small></button>
-<button class="tool" data-tool="defense"><b>АДВОКАТ ДЬЯВОЛА</b><small>Попробуем защитить даже сомнительное решение.</small></button>
-<button class="tool" data-tool="meeting"><b>СРОЧНОЕ СОВЕЩАНИЕ</b><small>Собрание по вопросу, которого никто не ставил.</small></button>
-<button class="tool" data-tool="fortune"><b>ПРЕДСКАЗАНИЕ</b><small>Система заглянула в ближайшее будущее. Зря.</small></button>
-<button class="tool" data-tool="status"><b>ОЦЕНКА ОБСТАНОВКИ</b><small>Краткий отчёт о происходящем.</small></button>
-</div><div class="result" id="toolResult">Выбери инструмент. Он не решит проблему, но добавит ей формулировку.</div></div></section>
-<section id="system" class="page"><div class="panel"><div class="kicker">04 // СИСТЕМНЫЕ ПАРАМЕТРЫ</div><div class="setting"><b>Механические звуки</b><input type="checkbox" id="sound" checked></div><div class="setting"><b>Громкость эффектов</b><input type="range" id="volume" min="0" max="100" value="42"></div><div class="setting"><b>Виброотклик</b><input type="checkbox" id="vibe" checked></div><div class="setting"><b>Порог обнаружения</b><input type="range" id="confidence" min="35" max="85" value="55"></div><div class="setting"><b>Сброс статистики и журнала</b><button class="btn danger" id="resetData">СБРОСИТЬ</button></div><div class="note">Камера требует разрешения браузера и защищённого соединения HTTPS. Используется COCO-SSD: она находит людей и обычные предметы, но не распознаёт личность и не определяет характер или эмоции. Микрофон не используется. Эта сборка является веб-приложением; упаковку в Android APK сделаем отдельным этапом после проверки работы.</div></div></section>
-</main>
-<nav class="nav"><button class="active" data-page="scanner"><span>⌖</span>СКАНЕР</button><button data-page="journal"><span>▤</span>ЖУРНАЛ</button><button data-page="actions"><span>⚙</span>ДЕЙСТВИЯ</button><button data-page="system"><span>⛭</span>СИСТЕМА</button></nav><div class="toast" id="toast"></div>
+<div class="boot" id="boot">
+ <div class="boot-inner">
+  <svg class="boot-logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="22" fill="#10232d" stroke="#42f0e5"/><circle cx="50" cy="50" r="32" fill="none" stroke="#d4ff55" stroke-width="2"/><path d="M30 72V28h17q25 0 25 22T47 72zm13-11h4q12 0 12-11T47 39h-4z" fill="#e9f4f4"/></svg>
+  <div class="boot-label">РАСЧЕХЛЯЕМ</div><div class="boot-name">ДОЕБАТОР</div><div class="boot-line"><i></i></div>
+ </div>
+</div>
+<div class="app">
+ <header class="topbar">
+  <div class="brand">
+   <div class="brand-mark"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="39" fill="none" stroke="#42f0e5" stroke-width="4"/><path d="M31 72V28h17q25 0 25 22T48 72zm13-11h4q12 0 12-11T48 39h-4z" fill="#e9f4f4"/></svg></div>
+   <div><div class="brand-name">ДОЕБАТОР</div><div class="brand-sub">FIELD SCANNER // BUILD 4.0</div></div>
+  </div>
+  <div class="status" id="systemStatus">СИСТЕМА ГОТОВА</div>
+ </header>
+
+ <main>
+  <section class="screen active" id="screen-scan">
+   <div class="section-head"><div><div class="kicker">01 / НАБЛЮДЕНИЕ</div><h1>Сканер обстановки</h1></div><span class="tag" id="modelTag">МОДЕЛЬ НЕ ЗАГРУЖЕНА</span></div>
+   <div class="camera-wrap">
+    <div class="camera-shell" id="cameraShell">
+     <video id="camera" autoplay muted playsinline></video><canvas id="overlay"></canvas>
+     <div class="camera-placeholder" id="cameraPlaceholder"><div><div style="font-size:34px">⌖</div><strong>ОБЗОР НЕ АКТИВЕН</strong><span>Запусти камеру, чтобы начать наблюдение.<br>Никакой магии, просто компьютерное зрение.</span></div></div>
+     <div class="camera-hud"><span class="hud-pill" id="cameraState">CAM: OFFLINE</span><span class="hud-pill" id="scanMode">MODE: MANUAL</span></div>
+     <div class="camera-bottom"><span class="hud-pill" id="fpsLabel">FPS: --</span><span class="hud-pill" id="targetCount">ЦЕЛЕЙ: 0</span></div>
+    </div>
+    <div class="controls">
+     <button class="btn primary" id="startCamera">▶ Запустить камеру</button>
+     <button class="btn ghost" id="stopCamera" disabled>■ Остановить</button>
+    </div>
+    <div class="row">
+     <button class="btn cyan" id="scanNow" disabled>⌖ Сканировать</button>
+     <button class="btn pink" id="autoMode" disabled>Автоскан: выкл.</button>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-title">Показатели <span class="tag">LOCAL SYSTEM</span></div>
+    <div class="stat-grid">
+     <div class="stat"><b id="statScans">0</b><span>Сканирований</span></div>
+     <div class="stat"><b id="statTargets">0</b><span>Обнаружено</span></div>
+     <div class="stat"><b id="statReasons">0</b><span>Поводов</span></div>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-title">Обнаруженные цели <span class="tag" id="targetBadge">0 OBJECTS</span></div>
+    <div class="target-list" id="targetList"><div class="empty">Пока никого не обнаружено.<br>Даже подозрительно спокойно.</div></div>
+   </div>
+   <div class="panel">
+    <div class="panel-title">Оперативный повод <span class="tag">GENERATED</span></div>
+    <div class="reason" id="reasonText">Ожидаю данные сканирования. Повод сам себя не найдёт, к сожалению.</div>
+    <div class="row"><button class="btn primary" id="generateReason">Сгенерировать повод</button><button class="btn ghost" id="saveReason">В журнал</button></div>
+   </div>
+   <div class="footer-note">Распознавание выполняется на устройстве. Камера не записывает и не отправляет видео на сервер.</div>
+  </section>
+
+  <section class="screen" id="screen-journal">
+   <div class="section-head"><div><div class="kicker">02 / ЧЕРНОВИКИ ОПЕРАТИВНИКА</div><h1>Журнал наблюдений</h1></div><span class="tag" id="journalCount">0 ЗАПИСЕЙ</span></div>
+   <div class="panel">
+    <div class="panel-title">История <button class="btn ghost" id="exportJournal" style="padding:6px 9px;font-size:9px">Экспорт</button></div>
+    <div id="journalList"><div class="empty">Журнал пуст. История пока не знает, что ты здесь был.</div></div>
+    <button class="btn ghost" id="clearJournal" style="width:100%;margin-top:10px">Очистить журнал</button>
+   </div>
+  </section>
+
+  <section class="screen" id="screen-actions">
+   <div class="section-head"><div><div class="kicker">03 / ИНСТРУМЕНТАРИЙ</div><h1>Действия</h1></div><span class="tag">TACTICAL MENU</span></div>
+   <div class="panel">
+    <div class="panel-title">Выбери метод воздействия</div>
+    <div class="action-grid" id="actionGrid">
+     <button class="action-card" data-action="question"><b>❔ Неудобный вопрос</b><span>Вежливо поставить происходящее под сомнение.</span></button>
+     <button class="action-card" data-action="observation"><b>👁 Контрольный взгляд</b><span>Молчаливое замечание с богатым подтекстом.</span></button>
+     <button class="action-card" data-action="irony"><b>🎭 Доза иронии</b><span>Слегка подсветить нелепость момента.</span></button>
+     <button class="action-card" data-action="compliment"><b>🏅 Подозрительная похвала</b><span>Похвалить так, чтобы человек задумался.</span></button>
+     <button class="action-card" data-action="retreat"><b>🚪 Тактическое отступление</b><span>Сохранить достоинство и уйти за кофе.</span></button>
+     <button class="action-card" data-action="random"><b>🎲 Случайный протокол</b><span>Система сама выберет следующий ход.</span></button>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-title">Результат операции <span class="tag">READY</span></div>
+    <div class="reason" id="actionResult">Выбери действие. Система подготовит тактическую рекомендацию.</div>
+    <button class="btn primary" id="doIt" style="width:100%">ДОЕБАТЬСЯ</button>
+   </div>
+  </section>
+
+  <section class="screen" id="screen-system">
+   <div class="section-head"><div><div class="kicker">04 / ТЕХНИЧЕСКИЙ ОТСЕК</div><h1>Система</h1></div><span class="tag">BUILD 4.0</span></div>
+   <div class="panel">
+    <div class="panel-title">Параметры сканирования</div>
+    <div class="field"><span>Режим сканирования</span><select id="modeSelect"><option value="manual">Ручной</option><option value="auto">Автоматический</option></select></div>
+    <div class="field"><span>Порог уверенности <b id="thresholdValue">45%</b></span><input id="threshold" type="range" min="20" max="90" value="45"></div>
+    <div class="field"><span>Звуки интерфейса</span><input class="switch" id="soundToggle" type="checkbox" checked></div>
+    <div class="field"><span>Вибрация (если доступна)</span><input class="switch" id="vibrateToggle" type="checkbox"></div>
+   </div>
+   <div class="panel">
+    <div class="panel-title">Хранилище устройства</div>
+    <div class="subtle" style="margin-bottom:12px">Настройки, журнал и статистика хранятся локально в браузере этого устройства. Аккаунтов и обязательного сервера нет.</div>
+    <div class="row"><button class="btn cyan" id="backupData">Экспорт данных</button><button class="btn ghost" id="restoreData">Импорт данных</button></div>
+    <input id="restoreFile" type="file" accept="application/json" hidden>
+    <button class="btn ghost" id="resetStats" style="width:100%;margin-top:9px">Сбросить статистику</button>
+   </div>
+   <div class="panel">
+    <div class="panel-title">О приложении</div>
+    <div class="subtle">Доебатор BUILD 4.0<br>Локальный интерфейс наблюдения и генерации поводов.<br><br>Камера использует разрешение браузера и модель COCO-SSD. Для распознавания требуется загрузить модель из интернета хотя бы один раз. Установка PWA не превращает внешнюю модель в офлайн-магистраль, увы.</div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<nav class="bottom-nav"><div class="nav-inner">
+ <button class="nav-btn active" data-screen="scan"><span class="ico">⌖</span>СКАНЕР</button>
+ <button class="nav-btn" data-screen="journal"><span class="ico">▤</span>ЖУРНАЛ</button>
+ <button class="nav-btn" data-screen="actions"><span class="ico">⚙</span>ДЕЙСТВИЯ</button>
+ <button class="nav-btn" data-screen="system"><span class="ico">⛭</span>СИСТЕМА</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),KEY='doebator_build33';
-const phrases=[
-'У тебя такой уверенный вид, будто инструкция была прочитана. Это вызывает вопросы.','Интересный ход. Неожиданный даже для человека, который его совершил.','Ты сейчас так убедительно занят, что почти хочется не мешать.','Смелое решение. Особенно если не знать, что было альтернативой.','В этой ситуации явно не хватает совещания. Желательно короткого и без тебя.','Ты внёс в происходящее элемент неожиданности. Преимущественно для здравого смысла.','Кажется, план был. Но он явно не пережил встречу с реальностью.','Тут можно было сделать проще. Но тогда мы бы не получили этот опыт.','Твоя последовательность действий достойна отдельного расследования.','Система фиксирует подозрительно спокойное отношение к последствиям.','Ты добавил ситуации характер. Теперь у неё есть проблемы.','Выглядит как решение, принятое после фразы «да ладно, прокатит».','Уровень уверенности превышает количество исходных данных.','Ты не усложняешь жизнь. Ты придаёшь ей авторскую форму.','Сейчас самое время сделать вид, что так и было задумано.','Великолепная пауза. Сюжет пока не понял, что делать дальше.','Ты обнаружил новый способ потратить время. Наука наблюдает.','Никаких претензий. Пока. Мы просто ведём записи.','Ситуация развивается. Направление развития уточняется.','Твоя логика сегодня работает в экспериментальном режиме.','Есть ощущение, что где-то рядом лежит простое решение. Но мы его не потревожим.','Это не ошибка. Это незапланированная особенность процесса.','Удивительно, сколько событий помещается в одно небольшое решение.','Ты сейчас выглядишь как человек, который знает следующий шаг. Не торопись, не спугни.','Система не осуждает. Система сохраняет наблюдение в отдельную папку.','Такой подход требует либо смелости, либо очень хорошего объяснения.','Ты сделал паузу с таким видом, будто пауза была частью стратегии.','Неплохой поворот. Правда, сценарист уже просит переработать сцену.','Всё идёт по плану. Осталось выяснить, по чьему.','У тебя редкий талант: заставить обычный момент выглядеть как начало совещания.','Сейчас бы уточнить детали. Но интрига тоже имеет право на жизнь.','Ты явно не ищешь лёгких путей. Они, видимо, первыми начали.','Похоже, реальность опять не согласовала с тобой техническое задание.','Система обнаружила повод. Он небольшой, но с характером.','Не торопись исправлять. Возможно, это уже часть общей композиции.','Уровень драматизма пока умеренный. Не расслабляйся.','Ты внёс ясность. Правда, в совершенно другой вопрос.','Всё выглядит контролируемо. Особенно если не смотреть на мелочи.','У этой идеи есть потенциал. Где-то очень глубоко.','Твоё присутствие замечено. Последствия пока изучаются.','Смело. Лаконично. Необязательно. Но смело.','Похоже, сегодня здравый смысл взял выходной без предупреждения.','Ты так уверенно начал, что теперь неловко спрашивать, чем всё закончится.','Это был интересный выбор из всех доступных вариантов.','У ситуации появился второй слой. И, кажется, он тоже не готов.','Всё можно объяснить. Вопрос только в том, сколько времени на это уйдёт.','Не каждый день удаётся так изящно обойти очевидный вариант.','Ты не создаёшь хаос. Ты просто не мешаешь обстоятельствам.','Система рекомендует сохранить лицо и не добавлять новых вводных.','В этом решении чувствуется индивидуальный почерк. Экспертиза продолжается.','Наблюдаем. Не вмешиваемся. Пока не попросили.','Пожалуй, это тот случай, когда уверенность заслуживает отдельной премии.','Ты сделал всё возможное. Возможно, даже немного лишнего.','Здесь явно нужен человек, который скажет: «давайте без резких движений».','Иногда лучший следующий шаг - дать предыдущему шагу закончиться.','Ситуация не критическая. Просто у неё богатый внутренний мир.','Технически всё понятно. Концептуально вопросы остались.','У тебя получилось удивить даже ожидания. Они были невысокими, но всё же.','План Б уже нервно смотрит на часы.','Система считает, что сейчас уместно сделать вдох и не усугублять.','Это не повод для паники. Это повод для очень выразительного взгляда.','У этой сцены есть главный герой. Сценарий пока отказывается его признавать.'
-];
-const pools={
-excuse:['Я не опоздал. Я прибыл в момент, когда моё присутствие стало особенно актуальным.','Это не забывчивость, а временная оптимизация памяти.','Обстоятельства сложились так, будто у них был отдельный чат без меня.','Я проверял устойчивость процесса к отсутствию моего участия.','Это была пауза для повышения качества последующего решения.','Я не проигнорировал задачу. Я дал ей пространство для самостоятельного развития.','Сроки были ориентировочными. Я просто воспринял это буквально.'],
-question:['Если всё под контролем, почему контроль выглядит таким удивлённым?','Какой результат мы считаем успехом, если никто не помнит исходную задачу?','Это точно лучший вариант или просто первый, который перестали обсуждать?','Что из этого мы делаем потому, что надо, а что просто уже начали?','Если убрать срочность, останется ли у этой задачи хоть какой-то смысл?','Кто-нибудь проверял, что проблема действительно существует?'],
-compliment:['У тебя редкая способность сохранять спокойствие, даже когда сюжет пишет себя сам.','Ты умеешь придать обычному решению индивидуальность. Иногда чрезмерную.','В твоей уверенности есть что-то заразительное. Проверим дозировку.','Ты умеешь появляться вовремя. Вопрос только, для какой версии событий.','У тебя отличный навык замечать детали. Некоторые даже не просили.','Ты добавляешь любой компании неповторимую динамику.'],
-reset:['Это важно, но не настолько, чтобы портить себе весь день.','Сделай вдох. Мир пока не запросил у тебя отчёт за существование.','Не каждую мелочь нужно превращать в финал сезона.','Сейчас достаточно следующего шага. Всю жизнь за один раз чинить не требуется.','Проблема есть. Но ты больше проблемы, даже если она громче.','Сначала вода, потом решение. Паника в список задач не входит.'],
-defense:['Возможно, человек просто выбрал путь, который не был предусмотрен инструкцией. Такое тоже бывает.','С другой стороны, это мог быть эксперимент. Неудачный, но с исследовательской ценностью.','Давайте признаем: исходные условия могли быть хуже, чем казалось со стороны.','Возможно, решение было не идеальным, зато принято без дополнительного совещания.','Не исключено, что у этого поступка есть контекст. Мы просто пока не получили доступ к сериалу.'],
-meeting:['Объявляется срочное совещание. Повестка: почему мы вообще здесь собрались.','Коллеги, предлагаю сначала согласовать термин «сначала».','Вопрос на повестке: кто-нибудь помнит, с чего всё началось?','Совещание можно завершить. Решение всё равно примет случай.'],
-fortune:['В ближайшие пять минут тебя ждёт неожиданное решение. Скорее всего, отложить всё.','Звёзды говорят: сегодня не стоит спорить с дверью, если она не открывается.','Скоро появится шанс блеснуть. Не перепутай его с уведомлением.','Предвидится продуктивный день. Но прогноз пока не подписан.'],
-status:['Обстановка штатная. Уровень вопросов превышает уровень ответов.','Зафиксирована активность. Её практическая польза уточняется.','Система видит движение, но пока не видит общей идеи.','Текущая ситуация требует наблюдения и, возможно, перекуса.']
-};
-let data={log:[],today:0,total:0,date:new Date().toDateString(),sound:true,volume:42,vibe:true,confidence:55};
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');data={...data,...saved};}catch(e){}
-let stream=null,model=null,detectTimer=0,detectBusy=false,loadingModel=false,facing='environment',lastPredictions=[],targets=[],selectedTarget=null,scanMode='manual',nextTargetId=1,toastTimer=0,audioCtx=null;
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function pick(a){return a[Math.floor(Math.random()*a.length)];}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}renderStats();renderLogs();}
-function renderStats(){if(data.date!==new Date().toDateString()){data.date=new Date().toDateString();data.today=0;} $('people').textContent=targets.length;$('today').textContent=data.today||0;$('total').textContent=data.total||0;}
-function renderLogs(){$('logs').innerHTML=data.log.length?data.log.slice(0,120).map(x=>`<div class="log"><time>${esc(x.t)}</time>${esc(x.s)}</div>`).join(''):'Операций пока нет. Подозрительно тихо.';}
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300);}
-function vibrate(ms=25){if(data.vibe&&navigator.vibrate)navigator.vibrate(ms);}
-function mechanicalSound(kind='action'){if(!data.sound||!data.volume)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime,vol=data.volume/100*.13;const tones=kind==='detect'?[[118,0,.09,'triangle'],[390,.045,.07,'sine']]:kind==='stop'?[[82,0,.19,'sawtooth'],[55,.08,.2,'triangle']]:[[92,0,.13,'sawtooth'],[245,.055,.12,'triangle'],[510,.13,.06,'sine']];tones.forEach(([hz,delay,dur,type])=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(hz,now+delay);o.frequency.exponentialRampToValueAtTime(Math.max(35,hz*.68),now+delay+dur);filter.type='lowpass';filter.frequency.value=900;g.gain.setValueAtTime(.0001,now+delay);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),now+delay+.012);g.gain.exponentialRampToValueAtTime(.0001,now+delay+dur);o.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start(now+delay);o.stop(now+delay+dur+.02);});}catch(e){}}
-function record(text){data.date=new Date().toDateString();data.today=(data.today||0)+1;data.total=(data.total||0)+1;data.log.unshift({t:new Date().toLocaleString('ru-RU'),s:text});data.log=data.log.slice(0,150);$('verdict').textContent=text;save();mechanicalSound('action');vibrate(28);}
-function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='scanner')resizeOverlay();}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
-function hideBoot(){$('boot').classList.add('hide');setTimeout(()=>$('boot').classList.add('hidden'),400);}
-$('start').addEventListener('click',hideBoot);$('skip').addEventListener('click',hideBoot);
-async function loadModel(){if(model)return true;if(loadingModel){while(loadingModel)await new Promise(r=>setTimeout(r,150));return !!model;}loadingModel=true;$('modelStatus').textContent='ЗАГРУЗКА МОДЕЛИ…';$('sys').textContent='ЗАГРУЗКА МОДЕЛИ';try{await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js');await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js');model=await window.cocoSsd.load({base:'lite_mobilenet_v2'});$('modelStatus').textContent='МОДЕЛЬ ГОТОВА';$('sys').textContent='СИСТЕМА ГОТОВА';return true;}catch(err){console.error(err);$('modelStatus').textContent='ОШИБКА ЗАГРУЗКИ МОДЕЛИ';$('sys').textContent='НЕТ МОДЕЛИ';toast('Не удалось загрузить модель. Проверь интернет и повтори запуск.');return false;}finally{loadingModel=false;}}
-function loadScript(src){return new Promise((resolve,reject)=>{const existing=[...document.scripts].find(s=>s.src===src);if(existing){if(existing.dataset.loaded==='yes'){resolve();return;}existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>{s.dataset.loaded='yes';resolve();};s.onerror=()=>reject(new Error('Не удалось загрузить '+src));document.head.appendChild(s);});}
-async function startCamera(){if(stream){toast('Камера уже работает.');return;}if(!navigator.mediaDevices?.getUserMedia){toast('Браузер не поддерживает доступ к камере. Открой сайт по HTTPS.');return;}$('sys').textContent='ЗАПУСК КАМЕРЫ';try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:960}},audio:false});$('video').srcObject=stream;await $('video').play();$('placeholder').classList.add('hidden');resizeOverlay();toast('Камера включена. Загружаю модуль распознавания.');mechanicalSound('detect');const ok=await loadModel();if(ok){$('sys').textContent='СКАНИРОВАНИЕ АКТИВНО';startDetection();}else{$('sys').textContent='КАМЕРА РАБОТАЕТ';}}catch(err){console.error(err);stream=null;$('sys').textContent='ОШИБКА КАМЕРЫ';$('placeholder').classList.remove('hidden');let msg=err.name==='NotAllowedError'?'Нет разрешения на камеру. Разреши доступ в настройках браузера.':err.name==='NotFoundError'?'Камера не найдена на устройстве.':'Не удалось включить камеру. Проверь разрешения браузера.';toast(msg);}}
-function stopCamera(){if(detectTimer){clearTimeout(detectTimer);detectTimer=0;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$('video').srcObject=null;$('placeholder').classList.remove('hidden');$('sys').textContent='СКАНИРОВАНИЕ ОСТАНОВЛЕНО';targets=[];selectedTarget=null;nextTargetId=1;lastPredictions=[];$('people').textContent='0';$('targetCount').textContent='0 ОБЪЕКТОВ';$('targetList').innerHTML='<div class="empty-targets">Сканирование остановлено.</div>';clearOverlay();mechanicalSound('stop');}
-function resizeOverlay(){const c=$('overlay'),r=$('camera').getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);drawTargets();}
-function clearOverlay(){const c=$('overlay'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);}
-function drawTargets(){const c=$('overlay'),ctx=c.getContext('2d'),v=$('video'),r=$('camera').getBoundingClientRect();if(!ctx)return;const dpr=Math.min(window.devicePixelRatio||1,2);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);if(!v.videoWidth||!v.videoHeight)return;const scale=Math.max(r.width/v.videoWidth,r.height/v.videoHeight),offX=(r.width-v.videoWidth*scale)/2,offY=(r.height-v.videoHeight*scale)/2;targets.forEach((t,i)=>{const x=t.box[0]*scale+offX,y=t.box[1]*scale+offY,w=t.box[2]*scale,h=t.box[3]*scale,cx=x+w/2,cy=y+h*.34,rad=Math.max(18,Math.min(31,Math.min(w,h)*.18));ctx.save();ctx.strokeStyle=t.id===selectedTarget?'#d4ff55':'#42f0e5';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=1.8;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(cx,cy,rad,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(cx-rad-9,cy);ctx.lineTo(cx+rad+9,cy);ctx.moveTo(cx,cy-rad-9);ctx.lineTo(cx,cy+rad+9);ctx.stroke();const corners=[[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]];ctx.lineWidth=3;corners.forEach(([px,py,sx,sy])=>{ctx.beginPath();ctx.moveTo(px+sx*17,py);ctx.lineTo(px,py);ctx.lineTo(px,py+sy*17);ctx.stroke();});ctx.font='900 10px system-ui';const label=`ЦЕЛЬ ${t.id}`;const tw=ctx.measureText(label).width+12;ctx.fillStyle='#071219dd';ctx.fillRect(Math.max(2,Math.min(r.width-tw-2,x)),Math.max(2,y-19),tw,16);ctx.fillStyle='#d4ff55';ctx.fillText(label,Math.max(8,Math.min(r.width-tw+4,x+6)),Math.max(14,y-7));ctx.restore();});}
-function makeReason(t,index){const side=t.centerX<.34?'левой части кадра':t.centerX>.66?'правой части кадра':'центра кадра';const size=t.area<.09?'небольшой размер цели':t.area>.34?'крупный план':'средний план';const count=targets.length;const objectNames={cellphone:'телефон',laptop:'ноутбук',chair:'стул',couch:'диван',backpack:'рюкзак',handbag:'сумка',bottle:'бутылка',cup:'чашка',book:'книга',tv:'телевизор',remote:'пульт',umbrella:'зонт',sports_ball:'мяч',suitcase:'чемодан',keyboard:'клавиатура',mouse:'мышь'};const nearby=t.nearby&&t.nearby.length?t.nearby[0]:null;if(nearby){const name=objectNames[nearby]||nearby;return [`Рядом обнаружен объект «${name}». Похоже, у вас тут совместное мероприятие.`,`Цель ${index+1} и объект «${name}» попали в один сюжет. Кто кого сопровождает?`,`Система заметила «${name}» рядом. Просим объяснить состав делегации.`][index%3];}const cues=[`Цель ${index+1} уверенно заняла ${side}. Видимо, место было забронировано.`,`Обнаружен человек в ${side}. Система просит объяснить выбор локации.`,`Масштаб присутствия: ${size}. Скромность сегодня явно не в настройках.`,`В кадре ${count} ${count===1?'цель':'цели'}. Конкуренция за внимание уже началась.`,`Положение в кадре зафиксировано. Причина находиться именно здесь пока засекречена.`,`Кадр зафиксировал новую конфигурацию. Комментарий оператора приветствуется.`,`Объект успешно попал в объектив. Теперь объективность под угрозой.`];return cues[(index+Math.floor(t.centerX*10)+Math.floor(t.area*100))%cues.length];}
-function updateTargets(preds){
- const vw=$('video').videoWidth||1,vh=$('video').videoHeight||1;
- const persons=preds.filter(p=>p.class==='person'&&p.score>=Number(data.confidence)/100).sort((a,b)=>a.bbox[0]-b.bbox[0]);
- const previous=targets,used=new Set();
- targets=persons.slice(0,8).map((p,i)=>{
-  const [x,y,w,h]=p.bbox,cx=(x+w/2)/vw,cy=(y+h/2)/vh,area=(w*h)/(vw*vh);
-  let match=null,best=.22;
-  previous.forEach(old=>{if(used.has(old.id))return;const d=Math.hypot(cx-old.centerX,cy-(old.centerY??.5));if(d<best){best=d;match=old;}});
-  const id=match?match.id:nextTargetId++;if(match)used.add(id);
-  const nearby=preds.filter(o=>o.class!=='person'&&o.score>=.45&&(()=>{const [ox,oy,ow,oh]=o.bbox,ocx=ox+ow/2,ocy=oy+oh/2;return ocx>=x-w*.12&&ocx<=x+w*1.12&&ocy>=y-h*.08&&ocy<=y+h*1.08;})()).map(o=>o.class);
-  const t={id,box:p.bbox,score:p.score,centerX:cx,centerY:cy,area,nearby,reason:match?.reason||''};
-  if(scanMode==='auto')t.reason=makeReason(t,i);
-  return t;
- });
- if(!targets.length){selectedTarget=null;nextTargetId=1;}
- if(selectedTarget!==null&&!targets.some(t=>t.id===selectedTarget))selectedTarget=null;
- $('people').textContent=targets.length;
- $('targetCount').textContent=`${targets.length} ${targets.length===1?'ЦЕЛЬ':targets.length<5?'ЦЕЛИ':'ЦЕЛЕЙ'}`;
- renderTargetCards();drawTargets();
- if(targets.length>previous.length&&targets.length>0)mechanicalSound('detect');
-}
-function selectTarget(id){selectedTarget=id;renderTargetCards();drawTargets();const t=targets.find(x=>x.id===id);if(t)toast(`Выбрана ЦЕЛЬ ${t.id}`);}
-function generateReason(id){const t=targets.find(x=>x.id===id);if(!t)return;t.reason=makeReason(t,targets.indexOf(t));renderTargetCards();drawTargets();toast(`Повод для ЦЕЛИ ${t.id} сформирован.`);}
-function renderTargetCards(){
- const el=$('targetList');
- if(!targets.length){el.innerHTML='<div class="empty-targets">Люди пока не обнаружены. Проверь освещение и положение камеры.</div>';return;}
- el.innerHTML=targets.map(t=>{
-  const reason=t.reason?esc(t.reason):(scanMode==='manual'?'Повод пока не сформирован. Сформируй его вручную.':'Анализируем цель…');
-  const actionLabel=scanMode==='manual'?'СФОРМИРОВАТЬ ПОВОД':'ДОЕБАТЬСЯ ДО ЦЕЛИ';
-  return `<article class="target-card ${selectedTarget===t.id?'selected':''}" data-id="${t.id}"><div class="target-top"><span class="target-name">ЦЕЛЬ ${t.id}</span><span class="target-meta">УВЕРЕННОСТЬ ${Math.round(t.score*100)}% · ${t.centerX<.34?'СЛЕВА':t.centerX>.66?'СПРАВА':'ПО ЦЕНТРУ'}</span></div><div class="target-reason">${reason}</div><div class="target-actions"><button class="btn primary" data-action="primary" data-id="${t.id}">${actionLabel}</button><button class="btn" data-action="select" data-id="${t.id}">ВЫБРАТЬ ЦЕЛЬ</button></div></article>`;
- }).join('');
- el.querySelectorAll('button[data-action]').forEach(b=>b.addEventListener('click',()=>{
-  const id=Number(b.dataset.id),t=targets.find(x=>x.id===id);if(!t)return;
-  if(b.dataset.action==='select'){selectTarget(id);return;}
-  selectTarget(id);
-  if(scanMode==='manual'){generateReason(id);return;}
-  record(`ЦЕЛЬ ${t.id}: ${t.reason||makeReason(t,targets.indexOf(t))} ${pick(phrases)}`);
- }));
-}
-function setScanMode(mode){
- scanMode=mode;
- $('manualMode').classList.toggle('active',mode==='manual');$('autoMode').classList.toggle('active',mode==='auto');
- $('modeHint').textContent=mode==='manual'?'Ручной режим: выбери цель на изображении или в списке, затем сформируй повод и запусти действие.':'Автосканирование: система сама обнаруживает людей и формирует отдельные поводы. Нажми на прицел или карточку, чтобы выбрать цель.';
- targets.forEach((t,i)=>{if(mode==='auto')t.reason=makeReason(t,i);else t.reason='';});
- renderTargetCards();drawTargets();toast(mode==='auto'?'Автосканирование включено.':'Ручное управление включено.');
-}
-async function detectLoop(){if(!stream||!model||detectBusy)return;detectBusy=true;try{const v=$('video');if(v.readyState>=2){const predictions=await model.detect(v);lastPredictions=predictions;updateTargets(predictions);}}catch(err){console.error(err);$('sys').textContent='СБОЙ СКАНИРОВАНИЯ';}finally{detectBusy=false;if(stream)detectTimer=setTimeout(detectLoop,550);}}
-function startDetection(){if(detectTimer)clearTimeout(detectTimer);detectLoop();}
-$('manualMode').addEventListener('click',()=>setScanMode('manual'));
-$('autoMode').addEventListener('click',()=>setScanMode('auto'));
-$('overlay').addEventListener('click',e=>{
- const v=$('video'),r=$('camera').getBoundingClientRect();if(!v.videoWidth||!v.videoHeight||!targets.length)return;
- const scale=Math.max(r.width/v.videoWidth,r.height/v.videoHeight),offX=(r.width-v.videoWidth*scale)/2,offY=(r.height-v.videoHeight*scale)/2;
- const px=(e.clientX-r.left-offX)/scale,py=(e.clientY-r.top-offY)/scale;
- const hit=targets.map(t=>{const [x,y,w,h]=t.box;return{t,inside:px>=x&&px<=x+w&&py>=y&&py<=y+h,d:Math.hypot(px-(x+w/2),py-(y+h*.34))};}).filter(x=>x.inside).sort((a,b)=>a.d-b.d)[0];
- if(hit)selectTarget(hit.t.id);else toast('Нажми внутри рамки человека, чтобы выбрать цель.');
-});
-$('cameraOn').addEventListener('click',startCamera);$('cameraOff').addEventListener('click',stopCamera);$('switchCamera').addEventListener('click',async()=>{if(!stream){facing=facing==='environment'?'user':'environment';toast(`Выбрана ${facing==='environment'?'задняя':'передняя'} камера. Включи камеру.`);return;}facing=facing==='environment'?'user':'environment';stopCamera();await startCamera();});$('rescan').addEventListener('click',()=>{if(!stream){toast('Сначала включи камеру.');return;}if(model)startDetection();else loadModel().then(ok=>{if(ok)startDetection();});toast('Повторное сканирование запущено.');});
-$('doAll').addEventListener('click',()=>{if(!targets.length){record(pick(phrases));return;}const t=selectedTarget!==null?targets.find(x=>x.id===selectedTarget):null;if(t){if(!t.reason){generateReason(t.id);return;}record(`ЦЕЛЬ ${t.id}: ${t.reason} ${pick(phrases)}`);}else{const first=targets[0];selectTarget(first.id);if(!first.reason){generateReason(first.id);return;}record(`ОБЩИЙ ДОЁБ // Обнаружено целей: ${targets.length}. ${first.reason} ${pick(phrases)}`);}});
-document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.tool;const text=pick(k==='random'?phrases:pools[k]||phrases);$('toolResult').textContent=text;mechanicalSound('action');vibrate(15);}));
-$('clearLog').addEventListener('click',()=>{if(confirm('Очистить журнал операций? Статистика останется.')){data.log=[];save();toast('Журнал очищен.');}});
-$('resetData').addEventListener('click',()=>{if(confirm('Удалить всю статистику и журнал на этом устройстве?')){data.log=[];data.today=0;data.total=0;data.date=new Date().toDateString();save();$('verdict').textContent='Статистика сброшена. История сделала вид, что ничего не было.';toast('Данные сброшены.');}});
-$('sound').checked=!!data.sound;$('volume').value=data.volume;$('vibe').checked=!!data.vibe;$('confidence').value=data.confidence;
-$('sound').addEventListener('change',e=>{data.sound=e.target.checked;save();});$('volume').addEventListener('input',e=>{data.volume=Number(e.target.value);save();});$('vibe').addEventListener('change',e=>{data.vibe=e.target.checked;save();});$('confidence').addEventListener('change',e=>{data.confidence=Number(e.target.value);save();if(stream&&model)startDetection();});
-window.addEventListener('resize',resizeOverlay);$('video').addEventListener('loadedmetadata',resizeOverlay);window.addEventListener('pagehide',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());});
-renderStats();renderLogs();
-})();
-</script>
-</body></html>
+const $=id=>document.getElementById(id);
+const STORE='doebator_build40';
+const defaults={journal:[],stats:{scans:0,targets:0,reasons:0},settings:{mode:'manual',threshold:45,sound:true,vibrate:false}};
+let data=loadData(),model=null,stream=null,autoTimer=null,selectedTarget=null,lastReason='',lastAction='',detections=[],busy=false;
+const video=$('camera'),canvas=$('overlay'),ctx=canvas.getContext('2d');
+function loadData(){try{return {...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};}catch(e){return structuredClone(defaults)}}
+function saveData(){localStorage.setItem(STORE,JSON.stringify(data));updateStats();renderJournal()}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function beep(freq=520,duration=.06){if(!data.settings.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A(),o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;o.type='square';g.gain.value=.035;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+duration);o.onended=()=>a.close()}catch(e){}}
+function vibrate(){if(data.settings.vibrate&&navigator.vibrate)navigator.vibrate(35)}
+function updateStats(){$('statScans').textContent=data.stats.scans||0;$('statTargets').textContent=data.stats.targets||0;$('statReasons').textContent=data.stats.reasons||0}
+function addJournal(title,body){data.journal.unshift({id:Date.now()+Math.random(),time:new Date().toISOString(),title,body});data.journal=data.journal.slice(0,250);saveData();toast('Запись добавлена в журнал');beep(680)}
+function renderJournal(){const list=$('journalList');$('journalCount').textContent=data.journal.length+' ЗАПИСЕЙ';if(!data.journal.length){list.innerHTML='<div class="empty">Журнал пуст. История пока не знает, что ты здесь был.</div>';return}list.innerHTML=data.journal.map(e=>`<div class="entry"><div class="entry-top"><span>${escapeHtml(e.title)}</span><span>${new Date(e.time).toLocaleString('ru-RU')}</span></div><p>${escapeHtml(e.body)}</p></div>`).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateStatsUI(){updateStats()}
+function showScreen(name){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+name));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.screen===name));window.scrollTo({top:0,behavior:'smooth'});beep(430,.035)}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
+async function startCamera(){
+ try{
+  if(!navigator.mediaDevices
