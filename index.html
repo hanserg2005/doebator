@@ -12,238 +12,42 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>ДОЕБАТОР // BUILD 4.0</title>
 <style>
-:root{
- --bg:#080d13;--panel:#101a23;--panel2:#14232d;--line:#29414d;--muted:#89a1aa;
- --text:#e9f4f4;--cyan:#42f0e5;--lime:#d4ff55;--pink:#ff4d9d;--amber:#ffbd59;
- --danger:#ff647c;--radius:18px;--navh:70px;
- font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;color:var(--text);background:radial-gradient(ellipse at 50% -20%,#193541 0%,#080d13 54%);min-height:100vh;padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 18px)}
-button,input,select{font:inherit}
-button{color:inherit;cursor:pointer}
-.app{width:min(100%,760px);margin:0 auto;padding:16px 14px 28px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 16px}
-.brand{display:flex;align-items:center;gap:11px}
-.brand-mark{width:44px;height:44px;border:1px solid #47717a;border-radius:13px;background:linear-gradient(145deg,#173b45,#0b1118);display:grid;place-items:center;box-shadow:0 0 22px #42f0e51c}
-.brand-mark svg{width:31px;height:31px}
-.brand-name{font-weight:950;letter-spacing:.11em;font-size:17px}
-.brand-sub{font-size:9px;color:var(--cyan);letter-spacing:.2em;margin-top:3px}
-.status{font-size:10px;color:var(--lime);border:1px solid #657c3a;border-radius:99px;padding:7px 10px;letter-spacing:.12em;white-space:nowrap}
-.screen{display:none;animation:appear .2s ease}
-.screen.active{display:block}
-@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin:5px 2px 13px;gap:10px}
-h1{font-size:22px;line-height:1.05;margin:0;font-weight:900;letter-spacing:.025em}
-.kicker{font-size:10px;color:var(--cyan);letter-spacing:.18em;margin-bottom:7px}
-.subtle{color:var(--muted);font-size:12px;line-height:1.5}
-.panel{background:linear-gradient(145deg,#14232d,#0d151d);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 12px 30px #0003;margin-bottom:12px}
-.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px}
-.tag{font-size:9px;color:var(--cyan);border:1px solid #28646a;border-radius:99px;padding:5px 8px;letter-spacing:.08em}
-.camera-wrap{position:sticky;top:0;z-index:5;background:#080d13;padding:0 0 10px}
-.camera-shell{position:relative;overflow:hidden;border:1px solid #3c6670;border-radius:20px;background:#05090d;aspect-ratio:4/3;max-height:52vh;box-shadow:0 0 0 4px #42f0e50a,0 12px 35px #0008}
-#camera{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(1)}
-#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle,#18333c,#080d13 70%)}
-.camera-placeholder strong{display:block;font-size:16px;letter-spacing:.12em;margin:10px 0}
-.camera-placeholder span{font-size:11px;color:var(--muted);line-height:1.5}
-.camera-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;pointer-events:none}
-.hud-pill{background:#071017d9;border:1px solid #3b6973;border-radius:99px;padding:6px 9px;font-size:9px;letter-spacing:.1em;color:var(--cyan);backdrop-filter:blur(8px)}
-.camera-bottom{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.camera-bottom .hud-pill{color:var(--lime)}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
-.btn{border:1px solid #37616b;border-radius:13px;padding:13px 12px;background:linear-gradient(145deg,#1a3943,#10202a);font-weight:900;font-size:11px;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 1px #ffffff12,0 5px 12px #0003;transition:.15s}
-.btn:active{transform:translateY(1px);filter:brightness(1.2)}
-.btn.primary{background:linear-gradient(135deg,#b7ed43,#76a92c);color:#10170b;border-color:#d4ff55}
-.btn.cyan{background:linear-gradient(135deg,#2b777c,#16444c);border-color:#42f0e5}
-.btn.pink{background:linear-gradient(135deg,#8b2858,#4b1937);border-color:#c94c8a}
-.btn.ghost{background:#101a23;border-color:#29414d;color:#b8cbd0}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:8px;align-items:center}
-.row>*{flex:1}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#09131a;border:1px solid #243b45;border-radius:13px;padding:11px 9px}
-.stat b{font-size:21px;display:block;color:var(--lime);font-variant-numeric:tabular-nums}
-.stat span{font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.target-list{display:grid;gap:7px}
-.target{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#0a141b;border:1px solid #29414d;border-radius:12px;padding:10px 11px;width:100%}
-.target.selected{border-color:var(--lime);box-shadow:0 0 0 1px #d4ff5540}
-.target strong{font-size:12px}
-.target small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.target .confidence{font-size:11px;color:var(--cyan);white-space:nowrap}
-.reason{font-size:13px;line-height:1.55;background:#09131a;border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:13px;margin:8px 0}
-.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.action-card{border:1px solid #29414d;background:#0b151d;border-radius:13px;padding:12px;text-align:left;min-height:82px}
-.action-card b{display:block;font-size:12px;margin-bottom:5px}
-.action-card span{font-size:10px;color:var(--muted);line-height:1.4}
-.entry{border-bottom:1px solid #243944;padding:11px 0}
-.entry:last-child{border:0}
-.entry-top{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted);margin-bottom:5px}
-.entry p{font-size:12px;line-height:1.5;margin:0}
-.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
-.field{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #243944;font-size:12px}
-.field:last-child{border:0}
-.field input[type=range]{width:45%;accent-color:var(--cyan)}
-.field select{background:#09131a;color:var(--text);border:1px solid #35535d;border-radius:9px;padding:7px}
-.switch{accent-color:var(--lime);width:18px;height:18px}
-.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#080d13ed;border-top:1px solid #29414d;backdrop-filter:blur(16px)}
-.nav-inner{width:min(100%,760px);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.nav-btn{border:1px solid transparent;border-radius:12px;background:transparent;color:#78919a;padding:8px 4px 6px;font-size:9px;letter-spacing:.08em;font-weight:800}
-.nav-btn .ico{font-size:18px;display:block;margin-bottom:3px}
-.nav-btn.active{color:var(--lime);background:#1b2b26;border-color:#617b3b}
-.toast{position:fixed;z-index:40;left:50%;bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 16px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d4ff55;color:#10170b;border-radius:99px;padding:10px 16px;font-size:11px;font-weight:900;box-shadow:0 8px 25px #0008;transition:.2s;max-width:90%;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.boot{position:fixed;inset:0;z-index:60;background:#080d13;display:grid;place-items:center;transition:opacity .4s}
-.boot.hide{opacity:0;pointer-events:none}
-.boot-inner{text-align:center;width:min(78%,340px)}
-.boot-logo{width:90px;height:90px;margin:0 auto 20px}
-.boot-label{font-size:11px;letter-spacing:.35em;color:var(--lime);font-weight:900}
-.boot-name{font-size:26px;font-weight:1000;letter-spacing:.13em;margin:7px 0 18px}
-.boot-line{height:3px;background:#203640;border-radius:9px;overflow:hidden}
-.boot-line i{display:block;width:40%;height:100%;background:var(--cyan);animation:load 1s ease-in-out infinite alternate}
-@keyframes load{to{transform:translateX(150%)}}
-.footer-note{text-align:center;color:#607781;font-size:9px;line-height:1.5;padding:8px}
-@media(min-width:600px){.app{padding-top:22px}.camera-shell{max-height:480px}.camera-wrap{position:relative}}
+:root{--bg:#080d13;--panel:#101a23;--line:#29414d;--muted:#89a1aa;--text:#e9f4f4;--cyan:#42f0e5;--lime:#d4ff55;--pink:#ff4d9d;--radius:18px;--navh:70px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 50% -20%,#193541 0%,#080d13 54%);min-height:100vh;padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 18px)}button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{width:min(100%,760px);margin:auto;padding:16px 14px 28px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 16px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:44px;height:44px;border:1px solid #47717a;border-radius:13px;background:linear-gradient(145deg,#173b45,#0b1118);display:grid;place-items:center;box-shadow:0 0 22px #42f0e51c}.brand-mark svg{width:31px;height:31px}.brand-name{font-weight:950;letter-spacing:.11em;font-size:17px}.brand-sub{font-size:9px;color:var(--cyan);letter-spacing:.2em;margin-top:3px}.status,.tag{font-size:9px;color:var(--lime);border:1px solid #657c3a;border-radius:99px;padding:7px 10px;letter-spacing:.12em;white-space:nowrap}.screen{display:none;animation:appear .2s ease}.screen.active{display:block}@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}.section-head{display:flex;align-items:end;justify-content:space-between;margin:5px 2px 13px;gap:10px}h1{font-size:22px;line-height:1.05;margin:0;font-weight:900}.kicker{font-size:10px;color:var(--cyan);letter-spacing:.18em;margin-bottom:7px}.subtle{color:var(--muted);font-size:12px;line-height:1.5}.panel{background:linear-gradient(145deg,#14232d,#0d151d);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 12px 30px #0003;margin-bottom:12px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px}.tag{color:var(--cyan);border-color:#28646a;padding:5px 8px}.camera-wrap{position:sticky;top:0;z-index:5;background:#080d13;padding-bottom:10px}.camera-shell{position:relative;overflow:hidden;border:1px solid #3c6670;border-radius:20px;background:#05090d;aspect-ratio:4/3;max-height:52vh;box-shadow:0 0 0 4px #42f0e50a,0 12px 35px #0008}#camera{width:100%;height:100%;object-fit:cover;display:block}#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle,#18333c,#080d13 70%)}.camera-placeholder strong{display:block;font-size:16px;letter-spacing:.12em;margin:10px 0}.camera-placeholder span{font-size:11px;color:var(--muted);line-height:1.5}.camera-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;pointer-events:none}.hud-pill{background:#071017d9;border:1px solid #3b6973;border-radius:99px;padding:6px 9px;font-size:9px;letter-spacing:.1em;color:var(--cyan);backdrop-filter:blur(8px)}.camera-bottom{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;pointer-events:none}.camera-bottom .hud-pill{color:var(--lime)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.btn{border:1px solid #37616b;border-radius:13px;padding:13px 12px;background:linear-gradient(145deg,#1a3943,#10202a);font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 0 1px #ffffff12,0 5px 12px #0003}.btn:active{transform:translateY(1px);filter:brightness(1.2)}.btn.primary{background:linear-gradient(135deg,#b7ed43,#76a92c);color:#10170b;border-color:#d4ff55}.btn.cyan{background:linear-gradient(135deg,#2b777c,#16444c);border-color:#42f0e5}.btn.pink{background:linear-gradient(135deg,#8b2858,#4b1937);border-color:#c94c8a}.btn.ghost{background:#101a23;border-color:#29414d;color:#b8cbd0}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#09131a;border:1px solid #243b45;border-radius:13px;padding:11px 9px}.stat b{font-size:21px;display:block;color:var(--lime);font-variant-numeric:tabular-nums}.stat span{font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.target-list{display:grid;gap:7px}.target{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#0a141b;border:1px solid #29414d;border-radius:12px;padding:10px 11px;width:100%}.target.selected{border-color:var(--lime);box-shadow:0 0 0 1px #d4ff5540}.target strong{font-size:12px}.target small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.target .confidence{font-size:11px;color:var(--cyan);white-space:nowrap}.reason{font-size:13px;line-height:1.55;background:#09131a;border-left:3px solid var(--pink);border-radius:0 12px 12px 0;padding:13px;margin:8px 0}.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action-card{border:1px solid #29414d;background:#0b151d;border-radius:13px;padding:12px;text-align:left;min-height:82px}.action-card b{display:block;font-size:12px;margin-bottom:5px}.action-card span{font-size:10px;color:var(--muted);line-height:1.4}.entry{border-bottom:1px solid #243944;padding:11px 0}.entry:last-child{border:0}.entry-top{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted);margin-bottom:5px}.entry p{font-size:12px;line-height:1.5;margin:0}.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.field{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #243944;font-size:12px}.field:last-child{border:0}.field input[type=range]{width:45%;accent-color:var(--cyan)}.field select{background:#09131a;color:var(--text);border:1px solid #35535d;border-radius:9px;padding:7px}.switch{accent-color:var(--lime);width:18px;height:18px}.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#080d13ed;border-top:1px solid #29414d;backdrop-filter:blur(16px)}.nav-inner{width:min(100%,760px);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.nav-btn{border:1px solid transparent;border-radius:12px;background:transparent;color:#78919a;padding:8px 4px 6px;font-size:9px;letter-spacing:.08em;font-weight:800}.nav-btn .ico{font-size:18px;display:block;margin-bottom:3px}.nav-btn.active{color:var(--lime);background:#1b2b26;border-color:#617b3b}.toast{position:fixed;z-index:40;left:50%;bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 16px);transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d4ff55;color:#10170b;border-radius:99px;padding:10px 16px;font-size:11px;font-weight:900;box-shadow:0 8px 25px #0008;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.boot{position:fixed;inset:0;z-index:60;background:#080d13;display:grid;place-items:center;transition:opacity .4s}.boot.hide{opacity:0;pointer-events:none}.boot-inner{text-align:center;width:min(78%,340px)}.boot-logo{width:90px;height:90px;margin:0 auto 20px}.boot-label{font-size:11px;letter-spacing:.35em;color:var(--lime);font-weight:900}.boot-name{font-size:26px;font-weight:1000;letter-spacing:.13em;margin:7px 0 18px}.boot-line{height:3px;background:#203640;border-radius:9px;overflow:hidden}.boot-line i{display:block;width:40%;height:100%;background:var(--cyan);animation:load 1s ease-in-out infinite alternate}@keyframes load{to{transform:translateX(150%)}}.footer-note{text-align:center;color:#607781;font-size:9px;line-height:1.5;padding:8px}@media(min-width:600px){.app{padding-top:22px}.camera-shell{max-height:480px}.camera-wrap{position:relative}}
 </style>
 </head>
 <body>
-<div class="boot" id="boot">
- <div class="boot-inner">
-  <svg class="boot-logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="22" fill="#10232d" stroke="#42f0e5"/><circle cx="50" cy="50" r="32" fill="none" stroke="#d4ff55" stroke-width="2"/><path d="M30 72V28h17q25 0 25 22T47 72zm13-11h4q12 0 12-11T47 39h-4z" fill="#e9f4f4"/></svg>
-  <div class="boot-label">РАСЧЕХЛЯЕМ</div><div class="boot-name">ДОЕБАТОР</div><div class="boot-line"><i></i></div>
- </div>
-</div>
-<div class="app">
- <header class="topbar">
-  <div class="brand">
-   <div class="brand-mark"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="39" fill="none" stroke="#42f0e5" stroke-width="4"/><path d="M31 72V28h17q25 0 25 22T48 72zm13-11h4q12 0 12-11T48 39h-4z" fill="#e9f4f4"/></svg></div>
-   <div><div class="brand-name">ДОЕБАТОР</div><div class="brand-sub">FIELD SCANNER // BUILD 4.0</div></div>
-  </div>
-  <div class="status" id="systemStatus">СИСТЕМА ГОТОВА</div>
- </header>
-
- <main>
-  <section class="screen active" id="screen-scan">
-   <div class="section-head"><div><div class="kicker">01 / НАБЛЮДЕНИЕ</div><h1>Сканер обстановки</h1></div><span class="tag" id="modelTag">МОДЕЛЬ НЕ ЗАГРУЖЕНА</span></div>
-   <div class="camera-wrap">
-    <div class="camera-shell" id="cameraShell">
-     <video id="camera" autoplay muted playsinline></video><canvas id="overlay"></canvas>
-     <div class="camera-placeholder" id="cameraPlaceholder"><div><div style="font-size:34px">⌖</div><strong>ОБЗОР НЕ АКТИВЕН</strong><span>Запусти камеру, чтобы начать наблюдение.<br>Никакой магии, просто компьютерное зрение.</span></div></div>
-     <div class="camera-hud"><span class="hud-pill" id="cameraState">CAM: OFFLINE</span><span class="hud-pill" id="scanMode">MODE: MANUAL</span></div>
-     <div class="camera-bottom"><span class="hud-pill" id="fpsLabel">FPS: --</span><span class="hud-pill" id="targetCount">ЦЕЛЕЙ: 0</span></div>
-    </div>
-    <div class="controls">
-     <button class="btn primary" id="startCamera">▶ Запустить камеру</button>
-     <button class="btn ghost" id="stopCamera" disabled>■ Остановить</button>
-    </div>
-    <div class="row">
-     <button class="btn cyan" id="scanNow" disabled>⌖ Сканировать</button>
-     <button class="btn pink" id="autoMode" disabled>Автоскан: выкл.</button>
-    </div>
-   </div>
-   <div class="panel">
-    <div class="panel-title">Показатели <span class="tag">LOCAL SYSTEM</span></div>
-    <div class="stat-grid">
-     <div class="stat"><b id="statScans">0</b><span>Сканирований</span></div>
-     <div class="stat"><b id="statTargets">0</b><span>Обнаружено</span></div>
-     <div class="stat"><b id="statReasons">0</b><span>Поводов</span></div>
-    </div>
-   </div>
-   <div class="panel">
-    <div class="panel-title">Обнаруженные цели <span class="tag" id="targetBadge">0 OBJECTS</span></div>
-    <div class="target-list" id="targetList"><div class="empty">Пока никого не обнаружено.<br>Даже подозрительно спокойно.</div></div>
-   </div>
-   <div class="panel">
-    <div class="panel-title">Оперативный повод <span class="tag">GENERATED</span></div>
-    <div class="reason" id="reasonText">Ожидаю данные сканирования. Повод сам себя не найдёт, к сожалению.</div>
-    <div class="row"><button class="btn primary" id="generateReason">Сгенерировать повод</button><button class="btn ghost" id="saveReason">В журнал</button></div>
-   </div>
-   <div class="footer-note">Распознавание выполняется на устройстве. Камера не записывает и не отправляет видео на сервер.</div>
-  </section>
-
-  <section class="screen" id="screen-journal">
-   <div class="section-head"><div><div class="kicker">02 / ЧЕРНОВИКИ ОПЕРАТИВНИКА</div><h1>Журнал наблюдений</h1></div><span class="tag" id="journalCount">0 ЗАПИСЕЙ</span></div>
-   <div class="panel">
-    <div class="panel-title">История <button class="btn ghost" id="exportJournal" style="padding:6px 9px;font-size:9px">Экспорт</button></div>
-    <div id="journalList"><div class="empty">Журнал пуст. История пока не знает, что ты здесь был.</div></div>
-    <button class="btn ghost" id="clearJournal" style="width:100%;margin-top:10px">Очистить журнал</button>
-   </div>
-  </section>
-
-  <section class="screen" id="screen-actions">
-   <div class="section-head"><div><div class="kicker">03 / ИНСТРУМЕНТАРИЙ</div><h1>Действия</h1></div><span class="tag">TACTICAL MENU</span></div>
-   <div class="panel">
-    <div class="panel-title">Выбери метод воздействия</div>
-    <div class="action-grid" id="actionGrid">
-     <button class="action-card" data-action="question"><b>❔ Неудобный вопрос</b><span>Вежливо поставить происходящее под сомнение.</span></button>
-     <button class="action-card" data-action="observation"><b>👁 Контрольный взгляд</b><span>Молчаливое замечание с богатым подтекстом.</span></button>
-     <button class="action-card" data-action="irony"><b>🎭 Доза иронии</b><span>Слегка подсветить нелепость момента.</span></button>
-     <button class="action-card" data-action="compliment"><b>🏅 Подозрительная похвала</b><span>Похвалить так, чтобы человек задумался.</span></button>
-     <button class="action-card" data-action="retreat"><b>🚪 Тактическое отступление</b><span>Сохранить достоинство и уйти за кофе.</span></button>
-     <button class="action-card" data-action="random"><b>🎲 Случайный протокол</b><span>Система сама выберет следующий ход.</span></button>
-    </div>
-   </div>
-   <div class="panel">
-    <div class="panel-title">Результат операции <span class="tag">READY</span></div>
-    <div class="reason" id="actionResult">Выбери действие. Система подготовит тактическую рекомендацию.</div>
-    <button class="btn primary" id="doIt" style="width:100%">ДОЕБАТЬСЯ</button>
-   </div>
-  </section>
-
-  <section class="screen" id="screen-system">
-   <div class="section-head"><div><div class="kicker">04 / ТЕХНИЧЕСКИЙ ОТСЕК</div><h1>Система</h1></div><span class="tag">BUILD 4.0</span></div>
-   <div class="panel">
-    <div class="panel-title">Параметры сканирования</div>
-    <div class="field"><span>Режим сканирования</span><select id="modeSelect"><option value="manual">Ручной</option><option value="auto">Автоматический</option></select></div>
-    <div class="field"><span>Порог уверенности <b id="thresholdValue">45%</b></span><input id="threshold" type="range" min="20" max="90" value="45"></div>
-    <div class="field"><span>Звуки интерфейса</span><input class="switch" id="soundToggle" type="checkbox" checked></div>
-    <div class="field"><span>Вибрация (если доступна)</span><input class="switch" id="vibrateToggle" type="checkbox"></div>
-   </div>
-   <div class="panel">
-    <div class="panel-title">Хранилище устройства</div>
-    <div class="subtle" style="margin-bottom:12px">Настройки, журнал и статистика хранятся локально в браузере этого устройства. Аккаунтов и обязательного сервера нет.</div>
-    <div class="row"><button class="btn cyan" id="backupData">Экспорт данных</button><button class="btn ghost" id="restoreData">Импорт данных</button></div>
-    <input id="restoreFile" type="file" accept="application/json" hidden>
-    <button class="btn ghost" id="resetStats" style="width:100%;margin-top:9px">Сбросить статистику</button>
-   </div>
-   <div class="panel">
-    <div class="panel-title">О приложении</div>
-    <div class="subtle">Доебатор BUILD 4.0<br>Локальный интерфейс наблюдения и генерации поводов.<br><br>Камера использует разрешение браузера и модель COCO-SSD. Для распознавания требуется загрузить модель из интернета хотя бы один раз. Установка PWA не превращает внешнюю модель в офлайн-магистраль, увы.</div>
-   </div>
-  </section>
- </main>
-</div>
-
-<nav class="bottom-nav"><div class="nav-inner">
- <button class="nav-btn active" data-screen="scan"><span class="ico">⌖</span>СКАНЕР</button>
- <button class="nav-btn" data-screen="journal"><span class="ico">▤</span>ЖУРНАЛ</button>
- <button class="nav-btn" data-screen="actions"><span class="ico">⚙</span>ДЕЙСТВИЯ</button>
- <button class="nav-btn" data-screen="system"><span class="ico">⛭</span>СИСТЕМА</button>
-</div></nav>
-<div class="toast" id="toast"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<div class="boot" id="boot"><div class="boot-inner"><svg class="boot-logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="22" fill="#10232d" stroke="#42f0e5"/><circle cx="50" cy="50" r="32" fill="none" stroke="#d4ff55" stroke-width="2"/><path d="M30 72V28h17q25 0 25 22T47 72zm13-11h4q12 0 12-11T47 39h-4z" fill="#e9f4f4"/></svg><div class="boot-label">РАСЧЕХЛЯЕМ</div><div class="boot-name">ДОЕБАТОР</div><div class="boot-line"><i></i></div></div></div>
+<div class="app"><header class="topbar"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="39" fill="none" stroke="#42f0e5" stroke-width="4"/><path d="M31 72V28h17q25 0 25 22T48 72zm13-11h4q12 0 12-11T48 39h-4z" fill="#e9f4f4"/></svg></div><div><div class="brand-name">ДОЕБАТОР</div><div class="brand-sub">FIELD SCANNER // BUILD 4.0</div></div></div><div class="status" id="systemStatus">СИСТЕМА ГОТОВА</div></header>
+<main>
+<section class="screen active" id="screen-scan"><div class="section-head"><div><div class="kicker">01 / НАБЛЮДЕНИЕ</div><h1>Сканер обстановки</h1></div><span class="tag" id="modelTag">МОДЕЛЬ НЕ ЗАГРУЖЕНА</span></div>
+<div class="camera-wrap"><div class="camera-shell"><video id="camera" autoplay muted playsinline></video><canvas id="overlay"></canvas><div class="camera-placeholder" id="cameraPlaceholder"><div><div style="font-size:34px">⌖</div><strong>ОБЗОР НЕ АКТИВЕН</strong><span>Запусти камеру, чтобы начать наблюдение.<br>Никакой магии, просто компьютерное зрение.</span></div></div><div class="camera-hud"><span class="hud-pill" id="cameraState">CAM: OFFLINE</span><span class="hud-pill" id="scanMode">MODE: MANUAL</span></div><div class="camera-bottom"><span class="hud-pill" id="fpsLabel">FPS: --</span><span class="hud-pill" id="targetCount">ЦЕЛЕЙ: 0</span></div></div>
+<div class="controls"><button class="btn primary" id="startCamera">▶ Запустить камеру</button><button class="btn ghost" id="stopCamera" disabled>■ Остановить</button></div><div class="row"><button class="btn cyan" id="scanNow" disabled>⌖ Сканировать</button><button class="btn pink" id="autoMode" disabled>Автоскан: выкл.</button></div></div>
+<div class="panel"><div class="panel-title">Показатели <span class="tag">LOCAL SYSTEM</span></div><div class="stat-grid"><div class="stat"><b id="statScans">0</b><span>Сканирований</span></div><div class="stat"><b id="statTargets">0</b><span>Обнаружено</span></div><div class="stat"><b id="statReasons">0</b><span>Поводов</span></div></div></div>
+<div class="panel"><div class="panel-title">Обнаруженные цели <span class="tag" id="targetBadge">0 OBJECTS</span></div><div class="target-list" id="targetList"><div class="empty">Пока никого не обнаружено.<br>Даже подозрительно спокойно.</div></div></div>
+<div class="panel"><div class="panel-title">Оперативный повод <span class="tag">GENERATED</span></div><div class="reason" id="reasonText">Ожидаю данные сканирования. Повод сам себя не найдёт, к сожалению.</div><div class="row"><button class="btn primary" id="generateReason">Сгенерировать повод</button><button class="btn ghost" id="saveReason">В журнал</button></div></div><div class="footer-note">Распознавание выполняется на устройстве. Видео не записывается и не отправляется на сервер.</div></section>
+<section class="screen" id="screen-journal"><div class="section-head"><div><div class="kicker">02 / ИСТОРИЯ ОПЕРАЦИЙ</div><h1>Журнал наблюдений</h1></div><span class="tag" id="journalCount">0 ЗАПИСЕЙ</span></div><div class="panel"><div class="panel-title">История <button class="btn ghost" id="exportJournal" style="padding:6px 9px;font-size:9px">Экспорт</button></div><div id="journalList"><div class="empty">Журнал пуст. История пока не знает, что ты здесь был.</div></div><button class="btn ghost" id="clearJournal" style="width:100%;margin-top:10px">Очистить журнал</button></div></section>
+<section class="screen" id="screen-actions"><div class="section-head"><div><div class="kicker">03 / ИНСТРУМЕНТАРИЙ</div><h1>Действия</h1></div><span class="tag">TACTICAL MENU</span></div><div class="panel"><div class="panel-title">Выбери метод воздействия</div><div class="action-grid" id="actionGrid"><button class="action-card" data-action="question"><b>❔ Неудобный вопрос</b><span>Вежливо поставить происходящее под сомнение.</span></button><button class="action-card" data-action="observation"><b>👁 Контрольный взгляд</b><span>Молчаливое замечание с богатым подтекстом.</span></button><button class="action-card" data-action="irony"><b>🎭 Доза иронии</b><span>Слегка подсветить нелепость момента.</span></button><button class="action-card" data-action="compliment"><b>🏅 Подозрительная похвала</b><span>Похвалить так, чтобы человек задумался.</span></button><button class="action-card" data-action="retreat"><b>🚪 Тактическое отступление</b><span>Сохранить достоинство и уйти за кофе.</span></button><button class="action-card" data-action="random"><b>🎲 Случайный протокол</b><span>Система сама выберет следующий ход.</span></button></div></div><div class="panel"><div class="panel-title">Результат операции <span class="tag">READY</span></div><div class="reason" id="actionResult">Выбери действие. Система подготовит тактическую рекомендацию.</div><button class="btn primary" id="doIt" style="width:100%">ДОЕБАТЬСЯ</button></div></section>
+<section class="screen" id="screen-system"><div class="section-head"><div><div class="kicker">04 / ТЕХНИЧЕСКИЙ ОТСЕК</div><h1>Система</h1></div><span class="tag">BUILD 4.0</span></div><div class="panel"><div class="panel-title">Параметры сканирования</div><div class="field"><span>Режим сканирования</span><select id="modeSelect"><option value="manual">Ручной</option><option value="auto">Автоматический</option></select></div><div class="field"><span>Порог уверенности <b id="thresholdValue">45%</b></span><input id="threshold" type="range" min="20" max="90" value="45"></div><div class="field"><span>Звуки интерфейса</span><input class="switch" id="soundToggle" type="checkbox" checked></div><div class="field"><span>Вибрация (если доступна)</span><input class="switch" id="vibrateToggle" type="checkbox"></div></div><div class="panel"><div class="panel-title">Хранилище устройства</div><div class="subtle" style="margin-bottom:12px">Настройки, журнал и статистика хранятся локально в браузере этого устройства. Аккаунтов и обязательного сервера нет.</div><div class="row"><button class="btn cyan" id="backupData">Экспорт данных</button><button class="btn ghost" id="restoreData">Импорт данных</button></div><input id="restoreFile" type="file" accept="application/json" hidden><button class="btn ghost" id="resetStats" style="width:100%;margin-top:9px">Сбросить статистику</button></div><div class="panel"><div class="panel-title">О приложении</div><div class="subtle">Доебатор BUILD 4.0<br>Локальный интерфейс наблюдения и генерации поводов.<br><br>Камера использует разрешение браузера и модель COCO-SSD. Для первого распознавания нужна загрузка модели из интернета.</div></div></section>
+</main></div>
+<nav class="bottom-nav"><div class="nav-inner"><button class="nav-btn active" data-screen="scan"><span class="ico">⌖</span>СКАНЕР</button><button class="nav-btn" data-screen="journal"><span class="ico">▤</span>ЖУРНАЛ</button><button class="nav-btn" data-screen="actions"><span class="ico">⚙</span>ДЕЙСТВИЯ</button><button class="nav-btn" data-screen="system"><span class="ico">⛭</span>СИСТЕМА</button></div></nav><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id);
-const STORE='doebator_build40';
-const defaults={journal:[],stats:{scans:0,targets:0,reasons:0},settings:{mode:'manual',threshold:45,sound:true,vibrate:false}};
+const $=id=>document.getElementById(id),STORE='doebator_build40';
+const defaults=()=>({journal:[],stats:{scans:0,targets:0,reasons:0},settings:{mode:'manual',threshold:45,sound:true,vibrate:false}});
 let data=loadData(),model=null,stream=null,autoTimer=null,selectedTarget=null,lastReason='',lastAction='',detections=[],busy=false;
 const video=$('camera'),canvas=$('overlay'),ctx=canvas.getContext('2d');
-function loadData(){try{return {...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};}catch(e){return structuredClone(defaults)}}
-function saveData(){localStorage.setItem(STORE,JSON.stringify(data));updateStats();renderJournal()}
-function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
-function beep(freq=520,duration=.06){if(!data.settings.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A(),o=a.createOscillator(),g=a.createGain();o.frequency.value=freq;o.type='square';g.gain.value=.035;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+duration);o.onended=()=>a.close()}catch(e){}}
+function loadData(){try{const d=JSON.parse(localStorage.getItem(STORE)||'null');if(!d)return defaults();const x=defaults();return {...x,...d,stats:{...x.stats,...(d.stats||{})},settings:{...x.settings,...(d.settings||{})},journal:Array.isArray(d.journal)?d.journal:[]}}catch(e){return defaults()}}
+function saveData(){try{localStorage.setItem(STORE,JSON.stringify(data))}catch(e){toast('Не удалось сохранить данные')}updateStats();renderJournal()}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2300)}
+function beep(f=520,d=.06){if(!data.settings.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.type='square';g.gain.value=.025;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d);o.onended=()=>a.close()}catch(e){}}
 function vibrate(){if(data.settings.vibrate&&navigator.vibrate)navigator.vibrate(35)}
-function updateStats(){$('statScans').textContent=data.stats.scans||0;$('statTargets').textContent=data.stats.targets||0;$('statReasons').textContent=data.stats.reasons||0}
+function updateStats(){$('statScans').textContent=data.stats.scans;$('statTargets').textContent=data.stats.targets;$('statReasons').textContent=data.stats.reasons}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function addJournal(title,body){data.journal.unshift({id:Date.now()+Math.random(),time:new Date().toISOString(),title,body});data.journal=data.journal.slice(0,250);saveData();toast('Запись добавлена в журнал');beep(680)}
 function renderJournal(){const list=$('journalList');$('journalCount').textContent=data.journal.length+' ЗАПИСЕЙ';if(!data.journal.length){list.innerHTML='<div class="empty">Журнал пуст. История пока не знает, что ты здесь был.</div>';return}list.innerHTML=data.journal.map(e=>`<div class="entry"><div class="entry-top"><span>${escapeHtml(e.title)}</span><span>${new Date(e.time).toLocaleString('ru-RU')}</span></div><p>${escapeHtml(e.body)}</p></div>`).join('')}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function updateStatsUI(){updateStats()}
-function showScreen(name){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+name));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.screen===name));window.scrollTo({top:0,behavior:'smooth'});beep(430,.035)}
+function showScreen(n){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+n));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.screen===n));window.scrollTo({top:0,behavior:'smooth'});beep(430,.035)}
 document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
-async function startCamera(){
- try{
-  if(!navigator.mediaDevices
+async function loadModel(){if(model)return model;if(!window.cocoSsd){throw new Error('Библиотека распознавания не загрузилась. Проверь интернет.')} $('modelTag').textContent='ЗАГРУЗКА МОДЕЛИ';model=await cocoSsd.load({base:'lite_mobilenet_v2'});$('modelTag').textContent='МОДЕЛЬ ГОТОВА';return model}
+async function startCamera(){try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Камера недоступна. Открой сайт по HTTPS в поддерживаемом браузере.');$('systemStatus').textContent='ЗАПУСК КАМЕРЫ';stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});video.srcObject=stream;await video.play();$('cameraPlaceholder').style.display='none';$('cameraState').textContent='CAM: ONLINE';$('system
